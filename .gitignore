@@ -1,0 +1,5 @@
+node_modules/
+output/
+frames/
+__pycache__/
+*.pyc

@@ -1,0 +1,72 @@
+name: Render 3D Cloud Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_text:
+        description: "Narration script (leave default for test short)"
+        required: false
+        default: ""
+      voice:
+        description: "edge-tts voice"
+        required: false
+        default: "en-US-AndrewNeural"
+      rate:
+        description: "Speaking rate"
+        required: false
+        default: "+20%"
+      fps:
+        description: "Frame rate"
+        required: false
+        default: "30"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system packages (FFmpeg & fonts)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Node & Python dependencies
+        run: |
+          npm install
+          pip install edge-tts playwright pillow yt-dlp requests
+          playwright install chromium
+
+      - name: Render 3D Video + Voiceover + Captions
+        env:
+          SCRIPT_TEXT: ${{ github.event.inputs.script_text }}
+          VOICE: ${{ github.event.inputs.voice }}
+          RATE: ${{ github.event.inputs.rate }}
+          FPS: ${{ github.event.inputs.fps }}
+        run: python3 scripts/render_cloud_video.py
+
+      - name: Upload rendered video artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-video-output
+          path: |
+            output/out_full.mp4
+            output/out_phone.mp4
+            output/voice.mp4
+            output/voice.mp3
+            output/words.json
+            output/captions.ass
+          if-no-files-found: warn
+          retention-days: 14

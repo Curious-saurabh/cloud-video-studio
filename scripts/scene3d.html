@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Blocky Town Renderer</title>
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <script src="/node_modules/three/build/three.min.js"></script>
+  <script>
+    const W = 1080, H = 1920;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87c5f5);
+    scene.fog = new THREE.Fog(0x9ed0f8, 28, 95);
+
+    const camera = new THREE.PerspectiveCamera(52, W / H, 0.1, 150);
+
+    // Lighting: warm afternoon sun + soft sky bounce
+    const hemi = new THREE.HemisphereLight(0xfff5e4, 0x4b5563, 0.78);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xfff0d4, 1.35);
+    sun.position.set(16, 28, 18);
+    sun.castShadow = true;
+    sun.shadow.mapSize.width = 2048;
+    sun.shadow.mapSize.height = 2048;
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 85;
+    sun.shadow.camera.left = -28;
+    sun.shadow.camera.right = 28;
+    sun.shadow.camera.top = 28;
+    sun.shadow.camera.bottom = -28;
+    scene.add(sun);
+
+    function box(w, h, d, color, roughness = 0.75) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.05 })
+      );
+      m.castShadow = true;
+      m.receiveShadow = true;
+      return m;
+    }
+
+    // Ground: road + cobblestone sidewalks
+    const road = box(10, 0.2, 120, 0x3b4048, 0.9);
+    road.position.set(0, -0.1, 0);
+    scene.add(road);
+
+    for (const sx of [-7.5, 7.5]) {
+      const sw = box(5, 0.35, 120, 0x9ca3af, 0.85);
+      sw.position.set(sx, 0.05, 0);
+      scene.add(sw);
+    }
+
+    // Brick buildings along both sides
+    const bColors = [0xb4533c, 0xc97b53, 0x8f4e3c, 0xd4a373, 0x7c4d3a];
+    for (let i = 0; i < 10; i++) {
+      const z = -42 + i * 9.5;
+      for (const side of [-1, 1]) {
+        const bw = 7, bh = 8 + ((i * 3 + (side > 0 ? 2 : 0)) % 5) * 1.8, bd = 8;
+        const bldg = box(bw, bh, bd, bColors[(i + (side > 0 ? 2 : 0)) % bColors.length], 0.85);
+        bldg.position.set(side * 13.5, bh / 2, z);
+        scene.add(bldg);
+
+        // Windows facing street
+        for (let wy = 2.6; wy < bh - 1.2; wy += 2.6) {
+          for (const wz of [-2.0, 2.0]) {
+            const win = new THREE.Mesh(
+              new THREE.BoxGeometry(0.15, 1.3, 1.3),
+              new THREE.MeshStandardMaterial({ color: 0xffe8a3, emissive: 0xffd166, emissiveIntensity: 0.25 })
+            );
+            win.position.set(side * (13.5 - 3.55), wy, z + wz);
+            scene.add(win);
+          }
+        }
+      }
+    }
+
+    // Blocky trees & glowing streetlamps
+    for (let i = 0; i < 8; i++) {
+      const z = -34 + i * 10;
+      const side = i % 2 === 0 ? -1 : 1;
+      const trunk = box(0.7, 3.2, 0.7, 0x5c3d2e, 0.9);
+      trunk.position.set(side * 5.7, 1.6, z);
+      scene.add(trunk);
+
+      const leaves = box(2.6, 2.4, 2.6, 0x4d7c2b, 0.85);
+      leaves.position.set(side * 5.7, 3.8, z);
+      scene.add(leaves);
+
+      const pole = box(0.22, 4.8, 0.22, 0x22272e, 0.5);
+      pole.position.set(-side * 5.4, 2.4, z + 3);
+      scene.add(pole);
+
+      const bulb = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.55, 0.55),
+        new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffd166, emissiveIntensity: 1.2 })
+      );
+      bulb.position.set(-side * 5.4, 4.9, z + 3);
+      scene.add(bulb);
+    }
+
+    // Floating glowing sprite helper ("0", "$15", "$40")
+    function makeBadge(text, color = "#ffffff", glow = "#ffffff") {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.font = "900 76px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#111827";
+      ctx.strokeText(text, 128, 64);
+      ctx.fillStyle = color;
+      ctx.fillText(text, 128, 64);
+      const tex = new THREE.CanvasTexture(c);
+      const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      spr.scale.set(2.4, 1.2, 1);
+      return spr;
+    }
+
+    // Build articulated R6-style blocky character
+    function makeCharacter(shirtColor, pantsColor, hasCap, badgeText, badgeColor, badgeGlow) {
+      const root = new THREE.Group();
+
+      const legL = box(0.55, 1.35, 0.55, pantsColor);
+      legL.geometry.translate(0, -0.675, 0);
+      legL.position.set(-0.3, 1.35, 0);
+      root.add(legL);
+
+      const legR = box(0.55, 1.35, 0.55, pantsColor);
+      legR.geometry.translate(0, -0.675, 0);
+      legR.position.set(0.3, 1.35, 0);
+      root.add(legR);
+
+      const torso = box(1.2, 1.4, 0.65, shirtColor);
+      torso.position.set(0, 2.05, 0);
+      root.add(torso);
+
+      const armL = box(0.5, 1.3, 0.5, shirtColor);
+      armL.geometry.translate(0, -0.5, 0);
+      armL.position.set(-0.9, 2.55, 0);
+      root.add(armL);
+
+      const armR = box(0.5, 1.3, 0.5, shirtColor);
+      armR.geometry.translate(0, -0.5, 0);
+      armR.position.set(0.9, 2.55, 0);
+      root.add(armR);
+
+      const head = box(0.95, 0.95, 0.95, 0xf3cfb0, 0.6);
+      head.position.set(0, 3.25, 0);
+      root.add(head);
+
+      // Simple eyes + mouth on front (+Z)
+      const eyeGeo = new THREE.BoxGeometry(0.11, 0.2, 0.05);
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+      const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+      eyeL.position.set(-0.18, 3.3, 0.48);
+      const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+      eyeR.position.set(0.18, 3.3, 0.48);
+      const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.08, 0.05), eyeMat);
+      mouth.position.set(0, 3.04, 0.48);
+      root.add(eyeL, eyeR, mouth);
+
+      if (hasCap) {
+        const cap = box(1.02, 0.35, 1.02, 0x1e3a8a, 0.7);
+        cap.position.set(0, 3.72, 0);
+        const brim = box(0.95, 0.1, 0.5, 0x1e3a8a, 0.7);
+        brim.position.set(0, 3.6, -0.65);
+        root.add(cap, brim);
+      }
+
+      const badge = makeBadge(badgeText, badgeColor, badgeGlow);
+      badge.position.set(0, 4.75, 0);
+      root.add(badge);
+
+      return { root, legL, legR, armL, armR, badge };
+    }
+
+    const leo = makeCharacter(0x3b6ba5, 0x6b7280, true, "0", "#ffffff", "#ffffff");
+    scene.add(leo.root);
+
+    const tom = makeCharacter(0xb91c1c, 0x374151, false, "$12", "#4ade80", "#22c55e");
+    tom.root.position.set(6.8, 0.2, -3);
+    tom.root.rotation.y = -0.35;
+    scene.add(tom.root);
+
+    const vance = makeCharacter(0x1f2937, 0x111827, false, "$1M", "#facc15", "#eab308");
+    vance.root.position.set(-6.8, 0.2, -10);
+    vance.root.rotation.y = 0.4;
+    scene.add(vance.root);
+
+    function animateChar(ch, t, speed = 6.5, amp = 0.45) {
+      const s = Math.sin(t * speed);
+      ch.legL.rotation.x = s * amp;
+      ch.legR.rotation.x = -s * amp;
+      ch.armL.rotation.x = -s * amp * 0.8;
+      ch.armR.rotation.x = s * amp * 0.8;
+      ch.badge.position.y = 4.75 + Math.sin(t * 3.0) * 0.12;
+    }
+
+    // Deterministic frame renderer driven by Python Playwright
+    window.renderAt = function(t) {
+      // Leo walks forward down the sidewalk
+      const zLeo = 6.0 - t * 1.45;
+      leo.root.position.set(0, 0, zLeo);
+      animateChar(leo, t, 6.5, 0.45);
+      animateChar(tom, t + 1.0, 2.2, 0.12);
+      animateChar(vance, t + 2.0, 1.8, 0.08);
+
+      // Dynamic 3D camera choreography:
+      // 0-4s: Medium tracking pull-back + arc in front of Leo
+      // 4-8s: Smooth orbit/pan to reveal Neighbor Tom ($12)
+      // 8s+: Sweep across street toward Vance ($1M) & push back to Leo
+      let cx, cy, cz, lx, ly, lz;
+      if (t < 4.0) {
+        const u = t / 4.0;
+        cx = -1.2 + u * 2.8;
+        cy = 3.9 - u * 0.3;
+        cz = zLeo + 5.8 + u * 1.4;
+        lx = 0; ly = 2.9; lz = zLeo;
+      } else if (t < 8.0) {
+        const u = (t - 4.0) / 4.0;
+        cx = 1.6 + u * 3.2;
+        cy = 3.6 + Math.sin(u * Math.PI) * 0.8;
+        cz = zLeo + 7.2 - u * 3.0;
+        lx = u * 4.2; ly = 2.9; lz = zLeo * (1 - u) + (-3) * u;
+      } else {
+        const u = Math.min(1, (t - 8.0) / 4.0);
+        cx = 4.8 - u * 7.5;
+        cy = 4.1 - u * 0.6;
+        cz = 2.5 - u * 7.0;
+        lx = 4.2 * (1 - u) + (-3.5) * u; ly = 2.9; lz = -3 * (1 - u) + (-10) * u;
+      }
+
+      camera.position.set(cx, cy, cz);
+      camera.lookAt(lx, ly, lz);
+      renderer.render(scene, camera);
+    };
+
+    window.renderAt(0);
+    window.__SCENE_READY__ = true;
+  </script>
+</body>
+</html>
