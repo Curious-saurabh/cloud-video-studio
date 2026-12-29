@@ -21,8 +21,9 @@ jobs:
 
       - name: Install dependencies (Node canvas + Python audio/QC + DejaVu font)
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-          npm install
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          command -v ffmpeg >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund
           pip install --no-cache-dir numpy scipy soundfile opencv-python-headless
 
       - name: Convert pre-generated English voiceover to 48kHz WAV
@@ -41,7 +42,7 @@ jobs:
         run: |
           cd toi_studio
           python3 scripts/merge.py projects/toi_demo_v2/out/toi_demo_v2.mp4 projects/toi_demo_v2 --crf 17
-          python3 scripts/qc.py projects/toi_demo_v2/out/toi_demo_v2.mp4 projects/toi_demo_v2
+          python3 scripts/qc.py projects/toi_demo_v2/out/toi_demo_v2.mp4 "$(realpath projects/toi_demo_v2)"
 
       - name: Upload rendered video and contact sheet
         uses: actions/upload-artifact@v4
