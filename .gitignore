@@ -7,3 +7,7 @@ frames_blender/
 blender_faces/
 __pycache__/
 *.pyc
+
+**/vo.wav
+**/_vo_tmp/
+**/out/

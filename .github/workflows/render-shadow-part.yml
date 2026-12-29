@@ -1,0 +1,56 @@
+name: Render Shadow 5s Chapter (Sheet + Video)
+
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: 'Part folder name (e.g. part1, part2, ...)'
+        required: true
+        default: 'part1'
+
+jobs:
+  render-part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install runtime deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          command -v ffmpeg >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund
+          pip install --no-cache-dir numpy scipy soundfile opencv-python-headless
+
+      - name: Convert vo.m4a to 48kHz WAV
+        run: |
+          P="toi_studio/projects/shadow_5s/${{ github.event.inputs.part }}"
+          ffmpeg -y -v error -i "$P/vo.m4a" -ar 48000 -ac 1 "$P/vo.wav"
+
+      - name: Render 20-shot contact sheet & full chapter video
+        run: |
+          cd toi_studio
+          P="projects/shadow_5s/${{ github.event.inputs.part }}"
+          DUR=$(node -e "console.log(require('./'+process.argv[1]+'/story.js').DUR)" "$P")
+          TS=$(python3 -c "d=float('$DUR'); print(' '.join(f'{d*(i+0.5)/20:.2f}' for i in range(20)))")
+          node engine/render.js "$P" sheet $TS
+          node engine/render.js "$P" video
+          python3 scripts/merge.py "$P/out/${{ github.event.inputs.part }}.mp4" "$P" --crf 18
+          python3 scripts/qc.py "$P/out/${{ github.event.inputs.part }}.mp4" "$(realpath "$P")"
+
+      - name: Upload chapter video, picture.mp4, and sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-5s-${{ github.event.inputs.part }}
+          path: |
+            toi_studio/projects/shadow_5s/${{ github.event.inputs.part }}/out/${{ github.event.inputs.part }}.mp4
+            toi_studio/projects/shadow_5s/${{ github.event.inputs.part }}/out/picture.mp4
+            toi_studio/projects/shadow_5s/${{ github.event.inputs.part }}/out/sheet.png
+          if-no-files-found: warn

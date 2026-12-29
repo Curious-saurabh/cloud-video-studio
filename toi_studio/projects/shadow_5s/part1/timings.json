@@ -1,0 +1,398 @@
+{
+  "duration": 190.5,
+  "fps": 30,
+  "lines": [
+    {
+      "id": "L001",
+      "speaker": "narrator",
+      "start": 0.12,
+      "end": 4.012,
+      "dur": 3.892,
+      "text": "Your shadow just ducked under your bedroom desk. And you haven't even woken up yet."
+    },
+    {
+      "id": "L002",
+      "speaker": "narrator",
+      "start": 4.192,
+      "end": 7.506,
+      "dur": 3.314,
+      "text": "Five... four... three... two... one."
+    },
+    {
+      "id": "L003",
+      "speaker": "kai",
+      "start": 7.686,
+      "end": 8.919,
+      "dur": 1.233,
+      "text": "Whoa! What the heck?!"
+    },
+    {
+      "id": "L004",
+      "speaker": "narrator",
+      "start": 9.139,
+      "end": 13.922,
+      "dur": 4.783,
+      "text": "A stray soccer ball shatters straight through your glass window, missing your face by two inches."
+    },
+    {
+      "id": "L005",
+      "speaker": "narrator",
+      "start": 14.102,
+      "end": 18.277,
+      "dur": 4.175,
+      "text": "Because for the past two years, your shadow has lived exactly five seconds ahead of you."
+    },
+    {
+      "id": "L006",
+      "speaker": "narrator",
+      "start": 18.457,
+      "end": 22.628,
+      "dur": 4.171,
+      "text": "Downstairs at seven a.m., you pour cold milk into a bowl without even looking up."
+    },
+    {
+      "id": "L007",
+      "speaker": "mom",
+      "start": 22.808,
+      "end": 25.52,
+      "dur": 2.712,
+      "text": "Kai, keep your goggles off the cereal bowl, please!"
+    },
+    {
+      "id": "L008",
+      "speaker": "kai",
+      "start": 25.74,
+      "end": 27.549,
+      "dur": 1.809,
+      "text": "Relax, Mom, I've got it."
+    },
+    {
+      "id": "L009",
+      "speaker": "narrator",
+      "start": 27.769,
+      "end": 32.557,
+      "dur": 4.788,
+      "text": "Then on the kitchen wall behind you, your dark silhouette suddenly lunges forward and grabs nothing."
+    },
+    {
+      "id": "L010",
+      "speaker": "narrator",
+      "start": 32.737,
+      "end": 38.639,
+      "dur": 5.902,
+      "text": "Five seconds later, your elbow bumps the milk carton off the edge, and your hand snaps out by pure muscle memory."
+    },
+    {
+      "id": "L011",
+      "speaker": "mom",
+      "start": 38.819,
+      "end": 40.453,
+      "dur": 1.634,
+      "text": "Whoa! Nice catch!"
+    },
+    {
+      "id": "L012",
+      "speaker": "kai",
+      "start": 40.673,
+      "end": 42.639,
+      "dur": 1.966,
+      "text": "Thanks. Just good reflexes."
+    },
+    {
+      "id": "L013",
+      "speaker": "narrator",
+      "start": 42.859,
+      "end": 45.541,
+      "dur": 2.682,
+      "text": "At school, everyone thinks you're just weird and twitchy."
+    },
+    {
+      "id": "L014",
+      "speaker": "narrator",
+      "start": 45.721,
+      "end": 49.321,
+      "dur": 3.6,
+      "text": "While walking down the crowded hallway, you randomly sidestep into thin air."
+    },
+    {
+      "id": "L015",
+      "speaker": "claire",
+      "start": 49.501,
+      "end": 51.074,
+      "dur": 1.573,
+      "text": "Uh, why did he just dodge a wall?"
+    },
+    {
+      "id": "L016",
+      "speaker": "narrator",
+      "start": 51.294,
+      "end": 56.132,
+      "dur": 4.838,
+      "text": "Half a second later, a heavy red locker door swings violently open right where your head used to be."
+    },
+    {
+      "id": "L017",
+      "speaker": "milo",
+      "start": 56.312,
+      "end": 58.096,
+      "dur": 1.784,
+      "text": "Dude! How did you know that was coming?!"
+    },
+    {
+      "id": "L018",
+      "speaker": "kai",
+      "start": 58.316,
+      "end": 58.984,
+      "dur": 0.668,
+      "text": "Lucky guess."
+    },
+    {
+      "id": "L019",
+      "speaker": "narrator",
+      "start": 59.204,
+      "end": 65.871,
+      "dur": 6.667,
+      "text": "You can't tell anyone the truth. Every morning, afternoon, and sunset, your own shadow spoils your next five seconds."
+    },
+    {
+      "id": "L020",
+      "speaker": "narrator",
+      "start": 66.051,
+      "end": 69.378,
+      "dur": 3.327,
+      "text": "If your shadow covers its ears, a fire alarm is about to scream."
+    },
+    {
+      "id": "L021",
+      "speaker": "narrator",
+      "start": 69.558,
+      "end": 72.937,
+      "dur": 3.379,
+      "text": "If your shadow flinches left, someone behind you is throwing a dodgeball."
+    },
+    {
+      "id": "L022",
+      "speaker": "narrator",
+      "start": 73.117,
+      "end": 77.665,
+      "dur": 4.548,
+      "text": "Until Rex\u2014the biggest guy in eleventh grade\u2014decides to test your luck personally."
+    },
+    {
+      "id": "L023",
+      "speaker": "narrator",
+      "start": 77.845,
+      "end": 82.664,
+      "dur": 4.819,
+      "text": "He storms up behind you, grabs the back of your red hoodie, and yanks you straight into the lockers."
+    },
+    {
+      "id": "L024",
+      "speaker": "rex",
+      "start": 82.844,
+      "end": 86.416,
+      "dur": 3.572,
+      "text": "Hey, Goggles! Think you're untouchable or something?"
+    },
+    {
+      "id": "L025",
+      "speaker": "kai",
+      "start": 86.636,
+      "end": 90.663,
+      "dur": 4.027,
+      "text": "Seriously, Rex, don't swing right now. You're gonna hurt your knuckles."
+    },
+    {
+      "id": "L026",
+      "speaker": "rex",
+      "start": 90.883,
+      "end": 94.322,
+      "dur": 3.439,
+      "text": "Oh yeah? Let's see your little magic trick stop this!"
+    },
+    {
+      "id": "L027",
+      "speaker": "narrator",
+      "start": 94.542,
+      "end": 98.764,
+      "dur": 4.222,
+      "text": "Rex pulls back a massive fist. Every phone in the hallway snaps up to record."
+    },
+    {
+      "id": "L028",
+      "speaker": "narrator",
+      "start": 98.944,
+      "end": 103.835,
+      "dur": 4.891,
+      "text": "Except you aren't looking at Rex's fist. You're staring straight down at the floor beside your sneakers."
+    },
+    {
+      "id": "L029",
+      "speaker": "narrator",
+      "start": 104.015,
+      "end": 106.218,
+      "dur": 2.203,
+      "text": "Your shadow already leaned two feet to the left."
+    },
+    {
+      "id": "L030",
+      "speaker": "narrator",
+      "start": 106.398,
+      "end": 109.775,
+      "dur": 3.377,
+      "text": "Four... three... two... you casually step aside."
+    },
+    {
+      "id": "L031",
+      "speaker": "narrator",
+      "start": 109.955,
+      "end": 113.037,
+      "dur": 3.082,
+      "text": "Rex's punch blasts full force into solid steel lockers!"
+    },
+    {
+      "id": "L032",
+      "speaker": "rex",
+      "start": 113.217,
+      "end": 116.907,
+      "dur": 3.69,
+      "text": "Ow! My hand! What just happened?!"
+    },
+    {
+      "id": "L033",
+      "speaker": "milo",
+      "start": 117.127,
+      "end": 118.909,
+      "dur": 1.782,
+      "text": "No way! He didn't even blink!"
+    },
+    {
+      "id": "L034",
+      "speaker": "narrator",
+      "start": 119.129,
+      "end": 123.891,
+      "dur": 4.762,
+      "text": "Ten phones capture Rex cradling his bruised fist on the hallway tiles while you straighten your collar."
+    },
+    {
+      "id": "L035",
+      "speaker": "narrator",
+      "start": 124.071,
+      "end": 128.987,
+      "dur": 4.916,
+      "text": "By now you're probably wondering how a normal high school kid ended up with a five-second future shadow."
+    },
+    {
+      "id": "L036",
+      "speaker": "narrator",
+      "start": 129.167,
+      "end": 130.399,
+      "dur": 1.232,
+      "text": "Let's rewind two years."
+    },
+    {
+      "id": "L037",
+      "speaker": "narrator",
+      "start": 130.579,
+      "end": 134.062,
+      "dur": 3.483,
+      "text": "It happened on the roof of your apartment building during a rare solar eclipse."
+    },
+    {
+      "id": "L038",
+      "speaker": "narrator",
+      "start": 134.242,
+      "end": 140.077,
+      "dur": 5.835,
+      "text": "While everyone else stayed inside, fourteen-year-old you strapped on spare welding goggles to watch the sky turn dark."
+    },
+    {
+      "id": "L039",
+      "speaker": "narrator",
+      "start": 140.257,
+      "end": 146.012,
+      "dur": 5.755,
+      "text": "Right as the moon slid cleanly over the sun, a blinding cyan lightning arc struck the iron railing behind you."
+    },
+    {
+      "id": "L040",
+      "speaker": "narrator",
+      "start": 146.192,
+      "end": 148.47,
+      "dur": 2.278,
+      "text": "You didn't get hurt. Not even a scratch."
+    },
+    {
+      "id": "L041",
+      "speaker": "narrator",
+      "start": 148.65,
+      "end": 155.621,
+      "dur": 6.971,
+      "text": "But when the streetlights flickered back on, your shadow stood five feet ahead of your shoes, staring up at the sky before you even raised your chin."
+    },
+    {
+      "id": "L042",
+      "speaker": "narrator",
+      "start": 155.801,
+      "end": 159.936,
+      "dur": 4.135,
+      "text": "Ever since that night, you treated the power like a cheat code for surviving high school."
+    },
+    {
+      "id": "L043",
+      "speaker": "narrator",
+      "start": 160.116,
+      "end": 163.507,
+      "dur": 3.391,
+      "text": "No popped quizzes, no spilled trays, no broken bones."
+    },
+    {
+      "id": "L044",
+      "speaker": "narrator",
+      "start": 163.687,
+      "end": 168.658,
+      "dur": 4.971,
+      "text": "That is... until fifth period, when you slip into the empty school bathroom to wash your face."
+    },
+    {
+      "id": "L045",
+      "speaker": "narrator",
+      "start": 168.838,
+      "end": 172.873,
+      "dur": 4.035,
+      "text": "You run cold water over your hands, look up into the mirror, and freeze solid."
+    },
+    {
+      "id": "L046",
+      "speaker": "narrator",
+      "start": 173.053,
+      "end": 176.208,
+      "dur": 3.155,
+      "text": "Your reflection looks calm. Your body isn't moving an inch."
+    },
+    {
+      "id": "L047",
+      "speaker": "narrator",
+      "start": 176.388,
+      "end": 183.874,
+      "dur": 7.486,
+      "text": "But on the blue tile wall behind your reflection, your shadow slowly raises one trembling finger and points straight at the locked stall door behind you."
+    },
+    {
+      "id": "L048",
+      "speaker": "kai",
+      "start": 184.054,
+      "end": 186.134,
+      "dur": 2.08,
+      "text": "Wait... why am I about to point behind me?"
+    },
+    {
+      "id": "L049",
+      "speaker": "narrator",
+      "start": 186.354,
+      "end": 189.956,
+      "dur": 3.602,
+      "text": "And in the quiet of that bathroom, a heavy metal latch slowly clicks open."
+    }
+  ]
+}
