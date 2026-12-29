@@ -1,0 +1,38 @@
+name: Render TOI Three.js 3D Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render_threejs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install
+          pip install playwright
+          playwright install chromium
+
+      - name: Render 20s Three.js 3D Toon Demo
+        run: python3 scripts/render_toi_threejs.py
+
+      - name: Upload Three.js Demo Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: toi-demo-threejs
+          path: output/toi_demo_threejs.mp4
+          retention-days: 14

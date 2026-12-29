@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TOI-Histoire Three.js 3D Toon Renderer</title>
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+    canvas { display: block; width: 1280px; height: 720px; }
+  </style>
+</head>
+<body>
+  <script src="/node_modules/three/build/three.min.js"></script>
+  <script>
+    const W = 1280, H = 720;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xcfefff);
+    scene.fog = new THREE.Fog(0xfbe8c6, 18, 46);
+
+    const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 100);
+
+    // 3-band crisp cel/toon gradient texture
+    const gradData = new Uint8Array([155, 225, 255]);
+    const toonGrad = new THREE.DataTexture(gradData, 3, 1, THREE.LuminanceFormat);
+    toonGrad.minFilter = THREE.NearestFilter;
+    toonGrad.magFilter = THREE.NearestFilter;
+    toonGrad.needsUpdate = true;
+
+    const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: 0x241442, side: THREE.BackSide });
+
+    function addOutlinedMesh(parent, geo, mat, outlineScale = 1.055) {
+      const m = new THREE.Mesh(geo, mat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      const out = new THREE.Mesh(geo, OUTLINE_MAT);
+      out.scale.setScalar(outlineScale);
+      m.add(out);
+      parent.add(m);
+      return m;
+    }
+
+    function toonMat(color) {
+      return new THREE.MeshToonMaterial({ color, gradientMap: toonGrad });
+    }
+
+    // Warm indoor + sun lighting matching full_05_hall.jpg
+    const hemi = new THREE.HemisphereLight(0xfff7e6, 0x9aa5c4, 0.88);
+    scene.add(hemi);
+
+    const sun = new THREE.DirectionalLight(0xfff0cc, 1.25);
+    sun.position.set(-14, 11, 4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.width = 2048;
+    sun.shadow.mapSize.height = 2048;
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 45;
+    sun.shadow.camera.left = -18;
+    sun.shadow.camera.right = 18;
+    sun.shadow.camera.top = 12;
+    sun.shadow.camera.bottom = -12;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+
+    // Tiled glossy floor texture
+    function makeTileTex() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#eee5d5";
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = "#cfc3ae";
+      ctx.lineWidth = 4;
+      for (let i = 0; i <= 512; i += 64) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 18);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    // 3D Hallway Environment
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(8.5, 40),
+      new THREE.MeshStandardMaterial({ map: makeTileTex(), roughness: 0.22, metalness: 0.08 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, 0, -6);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Ceiling + light panels
+    const ceiling = new THREE.Mesh(
+      new THREE.PlaneGeometry(9, 40),
+      new THREE.MeshStandardMaterial({ color: 0xf7efe1, roughness: 0.9 })
+    );
+    ceiling.rotation.x = Math.PI / 2;
+    ceiling.position.set(0, 5.2, -6);
+    scene.add(ceiling);
+
+    for (let z = 8; z >= -22; z -= 4.5) {
+      const panel = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 0.08, 2.2),
+        new THREE.MeshBasicMaterial({ color: 0xfffbe8 })
+      );
+      panel.position.set(0, 5.16, z);
+      scene.add(panel);
+    }
+
+    // Right Wall + Glossy Red School Lockers
+    const rightWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 5.4, 40),
+      toonMat(0xf5e3c6)
+    );
+    rightWall.position.set(4.1, 2.7, -6);
+    rightWall.receiveShadow = true;
+    scene.add(rightWall);
+
+    for (let i = 0; i < 20; i++) {
+      const z = 8 - i * 1.45;
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.75, 3.3, 1.38),
+        new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xd62436 : 0xc41b2c, roughness: 0.25, metalness: 0.1 })
+      );
+      body.position.set(3.55, 1.65, z);
+      body.castShadow = true; body.receiveShadow = true;
+      const frame = new THREE.Mesh(body.geometry, OUTLINE_MAT);
+      frame.scale.set(1.02, 1.01, 1.01);
+      body.add(frame);
+      scene.add(body);
+
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.08), toonMat(0xe2e8f0));
+      handle.position.set(3.15, 1.85, z + 0.45);
+      scene.add(handle);
+    }
+
+    // Left Wall with Window Cutouts (so real sun rays & shadow bars fall onto floor & characters!)
+    const leftBase = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.5, 40), toonMat(0xf5e3c6));
+    leftBase.position.set(-4.1, 0.75, -6);
+    leftBase.castShadow = true; leftBase.receiveShadow = true;
+    scene.add(leftBase);
+
+    const leftTop = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.1, 40), toonMat(0xf5e3c6));
+    leftTop.position.set(-4.1, 4.65, -6);
+    leftTop.castShadow = true;
+    scene.add(leftTop);
+
+    for (let z = 10; z >= -24; z -= 4.2) {
+      // Window pillar casting real sun shadow stripes!
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.7, 0.85), toonMat(0xebd4b0));
+      pillar.position.set(-4.1, 2.8, z);
+      pillar.castShadow = true;
+      scene.add(pillar);
+
+      // Mullion crossbars inside window
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.6, 0.14), toonMat(0xffffff));
+      bar.position.set(-4.0, 2.8, z - 2.1);
+      bar.castShadow = true;
+      scene.add(bar);
+
+      // Radiator below window
+      const rad = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.9, 1.6), toonMat(0xf1f5f9));
+      rad.position.set(-3.7, 0.65, z - 2.1);
+      rad.castShadow = true;
+      scene.add(rad);
+
+      // Soft sunbeam shaft
+      const beam = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.2, 6.5),
+        new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.11, side: THREE.DoubleSide, depthWrite: false })
+      );
+      beam.position.set(-1.5, 2.1, z - 2.1);
+      beam.rotation.y = Math.PI / 2;
+      beam.rotation.x = 0.45;
+      scene.add(beam);
+    }
+
+    // Outside green trees visible through windows
+    for (let z = 8; z >= -20; z -= 6) {
+      const tree = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 12), toonMat(0x7cc444));
+      tree.position.set(-9.5, 3.0, z);
+      scene.add(tree);
+    }
+
+    // Far double doors + green EXIT sign
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.5, 5.4, 0.4), toonMat(0xf5e3c6));
+    backWall.position.set(0, 2.7, -25);
+    scene.add(backWall);
+
+    const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.8, 3.1, 0.25), toonMat(0xd99b4e));
+    doorFrame.position.set(0, 1.55, -24.75);
+    scene.add(doorFrame);
+
+    const exitSign = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.32, 0.12), new THREE.MeshBasicMaterial({ color: 0x22c55e }));
+    exitSign.position.set(0, 3.55, -24.7);
+    scene.add(exitSign);
+
+    // Animated Canvas Face Texture Helper
+    function createFaceTex() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return { c, ctx, tex };
+    }
+
+    function drawFace(faceObj, opts = {}) {
+      const { ctx, c, tex } = faceObj;
+      const { skin = "#ffffff", mood = "calm", talk = 0, blush = true } = opts;
+      ctx.fillStyle = skin;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Map center of sphere front (+Z) -> u=0.5, v=0.5
+      const cx = 256, cy = 256;
+      const INK = "#1c1330";
+
+      if (blush) {
+        ctx.strokeStyle = "#fb7185"; ctx.lineWidth = 4;
+        for (const bx of [cx - 64, cx + 44]) {
+          for (let k = 0; k < 3; k++) {
+            ctx.beginPath();
+            ctx.moveTo(bx + k * 9, cy + 20); ctx.lineTo(bx + k * 9 - 4, cy + 32);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Eyes
+      for (const ex of [cx - 32, cx + 32]) {
+        const eh = mood === "shock" ? 26 : (mood === "angry" ? 16 : 22);
+        ctx.beginPath(); ctx.ellipse(ex, cy - 10, 17, eh, 0, 0, Math.PI * 2);
+        ctx.fillStyle = INK; ctx.fill();
+        ctx.beginPath(); ctx.arc(ex - 5, cy - 17, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+      }
+
+      // Brows
+      ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = "round";
+      if (mood === "worry" || mood === "sad") {
+        ctx.beginPath(); ctx.moveTo(cx - 50, cy - 36); ctx.lineTo(cx - 16, cy - 45); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 16, cy - 45); ctx.lineTo(cx + 50, cy - 36); ctx.stroke();
+      } else if (mood === "angry") {
+        ctx.beginPath(); ctx.moveTo(cx - 52, cy - 44); ctx.lineTo(cx - 12, cy - 28); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 12, cy - 28); ctx.lineTo(cx + 52, cy - 44); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(cx - 48, cy - 42); ctx.lineTo(cx - 16, cy - 42); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + 16, cy - 42); ctx.lineTo(cx + 48, cy - 42); ctx.stroke();
+      }
+
+      // Mouth
+      ctx.fillStyle = "#be123c"; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+      if (talk > 0.3) {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 32, 16, 13 * talk, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (mood === "shock") {
+        ctx.beginPath(); ctx.ellipse(cx, cy + 34, 15, 16, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (mood === "smug") {
+        ctx.beginPath(); ctx.moveTo(cx - 18, cy + 28); ctx.quadraticCurveTo(cx + 4, cy + 40, cx + 22, cy + 24); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(cx - 18, cy + 32); ctx.lineTo(cx + 18, cy + 32); ctx.stroke();
+      }
+      tex.needsUpdate = true;
+    }
+
+    function makeBadgeSprite(text, color = "#fde047", glow = "#facc15") {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.font = "900 74px Arial Black, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = glow; ctx.shadowBlur = 16;
+      ctx.lineWidth = 11; ctx.strokeStyle = "#1c1330";
+      ctx.strokeText(text, 128, 64);
+      ctx.fillStyle = color; ctx.fillText(text, 128, 64);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+      sp.scale.set(1.25, 0.62, 1);
+      return sp;
+    }
+
+    // Build Articulated 3D Toon Character with Inverted-Hull Outlines
+    function build3DCharacter(cfg) {
+      const root = new THREE.Group();
+      const faceObj = createFaceTex();
+      drawFace(faceObj, { skin: cfg.skin, blush: cfg.blush });
+
+      // Sphere head (face UV rotated so center of equirectangular map faces +Z)
+      const headGeo = new THREE.SphereGeometry(0.42, 28, 20);
+      const headMat = new THREE.MeshToonMaterial({ map: faceObj.tex, gradientMap: toonGrad });
+      const head = new THREE.Mesh(headGeo, headMat);
+      head.position.set(0, 1.56, 0);
+      head.rotation.y = -Math.PI / 2;
+      head.castShadow = true; head.receiveShadow = true;
+      const headOut = new THREE.Mesh(headGeo, OUTLINE_MAT);
+      headOut.scale.setScalar(1.055);
+      head.add(headOut);
+      root.add(head);
+
+      // Optional hair cap
+      if (cfg.hair) {
+        const hairGeo = new THREE.SphereGeometry(0.445, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.52);
+        const hairMesh = addOutlinedMesh(root, hairGeo, toonMat(cfg.hair), 1.05);
+        hairMesh.position.set(0, 1.60, -0.02);
+        hairMesh.rotation.x = -0.18;
+      }
+
+      // Torso (hoodie or jacket)
+      const torsoGeo = new THREE.CylinderGeometry(0.28, 0.34, 0.72, 18);
+      const torso = addOutlinedMesh(root, torsoGeo, toonMat(cfg.torso), 1.06);
+      torso.position.set(0, 0.88, 0);
+
+      if (cfg.drawstrings) {
+        const collar = addOutlinedMesh(root, new THREE.TorusGeometry(0.22, 0.045, 10, 20), toonMat(0x38e8ff), 1.06);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.set(0, 1.18, 0.02);
+        for (const sx of [-0.08, 0.08]) {
+          const ds = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 8), toonMat(0x38e8ff));
+          ds.position.set(sx, 1.02, 0.31);
+          root.add(ds);
+        }
+      }
+
+      if (cfg.stripe) {
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.70, 0.62), toonMat(0xfef3c7));
+        stripe.position.set(0, 0.88, 0.03);
+        root.add(stripe);
+      }
+
+      // Arms (pivoted at shoulder)
+      function makeArm(side) {
+        const piv = new THREE.Group();
+        piv.position.set(side * 0.37, 1.15, 0);
+        const sleeve = addOutlinedMesh(piv, new THREE.CylinderGeometry(0.095, 0.085, 0.52, 12), toonMat(cfg.sleeve), 1.08);
+        sleeve.position.set(0, -0.24, 0);
+        const hand = addOutlinedMesh(piv, new THREE.SphereGeometry(0.095, 12, 12), toonMat(cfg.skin), 1.08);
+        hand.position.set(0, -0.52, 0);
+        root.add(piv);
+        return piv;
+      }
+      const armL = makeArm(-1);
+      const armR = makeArm(1);
+
+      // Legs (pivoted at hip)
+      function makeLeg(side) {
+        const piv = new THREE.Group();
+        piv.position.set(side * 0.14, 0.54, 0);
+        const leg = addOutlinedMesh(piv, new THREE.CylinderGeometry(0.11, 0.095, 0.46, 12), toonMat(cfg.pants), 1.08);
+        leg.position.set(0, -0.23, 0);
+        const shoe = addOutlinedMesh(piv, new THREE.BoxGeometry(0.19, 0.13, 0.30), toonMat(cfg.shoe), 1.08);
+        shoe.position.set(0, -0.47, 0.05);
+        root.add(piv);
+        return piv;
+      }
+      const legL = makeLeg(-1);
+      const legR = makeLeg(1);
+
+      let badge = null;
+      if (cfg.badge) {
+        badge = makeBadgeSprite(cfg.badge, cfg.badgeColor, cfg.badgeGlow);
+        badge.position.set(0, 2.38, 0);
+        root.add(badge);
+      }
+
+      return { root, head, armL, armR, legL, legR, faceObj, skin: cfg.skin, blush: cfg.blush, badge };
+    }
+
+    const hero = build3DCharacter({
+      skin: "#ffffff", blush: true, torso: 0x155eef, sleeve: 0x155eef,
+      pants: 0x1e293b, shoe: 0x2563eb, drawstrings: true,
+      badge: "1", badgeColor: "#f87171", badgeGlow: "#ef4444"
+    });
+    scene.add(hero.root);
+
+    const leo = build3DCharacter({
+      skin: "#fed7aa", blush: false, hair: 0x451a03, torso: 0x881337, sleeve: 0xfef3c7,
+      pants: 0x111827, shoe: 0x7f1d1d, stripe: true,
+      badge: "900", badgeColor: "#fb923c", badgeGlow: "#f97316"
+    });
+    leo.root.scale.setScalar(1.12);
+    scene.add(leo.root);
+
+    // Background students standing along left windows
+    for (const [bz, col] of [[-2.0, 0x059669], [-4.5, 0x7c3aed], [-9.0, 0xea580c]]) {
+      const bg = build3DCharacter({
+        skin: "#ffffff", blush: false, hair: 0xeab308, torso: col, sleeve: col,
+        pants: 0x334155, shoe: 0x1e293b
+      });
+      bg.root.position.set(-2.9, 0, bz);
+      bg.root.rotation.y = Math.PI / 2;
+      scene.add(bg.root);
+    }
+
+    function walkPose(ch, t, amp = 0.45) {
+      const s = Math.sin(t * 7.0);
+      ch.legL.rotation.x = s * amp;
+      ch.legR.rotation.x = -s * amp;
+      ch.armL.rotation.x = -s * amp * 0.7;
+      ch.armR.rotation.x = s * amp * 0.7;
+    }
+
+    // 20-second 12-cut 3D camera choreography matching demo_audio.m4a (0 -> 20.0s)
+    window.renderAt = function(t) {
+      const talk = Math.abs(Math.sin(t * 15));
+      hero.root.rotation.set(0, 0, 0);
+      leo.root.rotation.set(0, 0, 0);
+
+      if (t < 3.9) {
+        // Shot 1-2: Wide 3D hallway tracking Hero walking forward
+        const z = -1.5 + t * 0.65;
+        hero.root.position.set(1.2, 0, z);
+        walkPose(hero, t, 0.45);
+        leo.root.position.set(-0.8, 0, -10);
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "sad", blush: true });
+
+        camera.position.set(0.35 - t * 0.08, 1.55, z + 4.4);
+        camera.lookAt(1.0, 1.25, z);
+      } else if (t < 6.3) {
+        // Shot 3: Low-angle 3D push-in on Hero's worried face + "1"
+        hero.root.position.set(1.3, 0, 1.0);
+        walkPose(hero, 0, 0);
+        leo.root.position.set(-0.8, 0, -10);
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "worry", blush: true });
+        const u = (t - 3.9) / 2.4;
+        camera.position.set(0.65, 1.25, 3.6 - u * 0.85);
+        camera.lookAt(1.3, 1.65, 1.0);
+      } else if (t < 10.6) {
+        // Shot 4-5: Leo (900) walks up and slams Hero into red lockers + 3D shake
+        const slammed = t > 8.1;
+        const shake = slammed ? Math.exp(-(t - 8.1) * 7) * Math.sin(t * 50) * 0.08 : 0;
+        const leoZ = slammed ? 1.15 : -1.2 + ((t - 6.3) / 1.8) * 2.35;
+        const leoX = slammed ? 1.45 : 0.6;
+        leo.root.position.set(leoX, 0, leoZ);
+        leo.root.rotation.y = Math.PI * 0.45;
+        leo.armR.rotation.x = slammed ? -1.3 : -0.4;
+        drawFace(leo.faceObj, { skin: leo.skin, mood: "angry", blush: false });
+
+        hero.root.position.set(slammed ? 2.45 : 2.1, 0, 1.15);
+        hero.root.rotation.y = -Math.PI * 0.45;
+        hero.root.rotation.z = slammed ? -0.08 : 0;
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "shock", blush: true });
+
+        camera.position.set(-0.4 + shake, 1.55 + shake * 0.5, 4.3);
+        camera.lookAt(1.8, 1.35, 1.15);
+      } else if (t < 14.6) {
+        // Shot 6-7: Low-angle 3D close-up on Leo shouting ("Hey, Level One!")
+        leo.root.position.set(1.45, 0, 1.15);
+        leo.root.rotation.y = Math.PI * 0.25;
+        leo.armR.rotation.x = -1.25;
+        drawFace(leo.faceObj, { skin: leo.skin, mood: "angry", talk: talk, blush: false });
+
+        hero.root.position.set(2.45, 0, 1.15);
+        hero.root.rotation.y = -Math.PI * 0.45;
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "worry", blush: true });
+
+        const u = (t - 10.6) / 4.0;
+        camera.position.set(2.0 - u * 0.3, 1.15, 3.3 - u * 0.4);
+        camera.lookAt(1.55, 1.68, 1.15);
+      } else if (t < 17.6) {
+        // Shot 8: Dramatic 3D orbit around Hero ("real power broke the school scanner?")
+        leo.root.position.set(1.45, 0, 1.15);
+        leo.root.rotation.y = Math.PI * 0.45;
+        leo.armR.rotation.x = -0.5;
+        drawFace(leo.faceObj, { skin: leo.skin, mood: "smug", blush: false });
+
+        hero.root.position.set(2.45, 0, 1.15);
+        hero.root.rotation.y = -0.25;
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "calm", blush: true });
+
+        const u = (t - 14.6) / 3.0;
+        camera.position.set(1.2 + u * 0.6, 1.65, 3.5 - u * 0.7);
+        camera.lookAt(2.35, 1.52, 1.15);
+      } else {
+        // Shot 9-10: Hero deadpan close-up ("Sorry, my bad.") -> pull back
+        leo.root.position.set(1.45, 0, 1.15);
+        leo.root.rotation.y = Math.PI * 0.45;
+        hero.root.position.set(2.45, 0, 1.15);
+        hero.root.rotation.y = -0.15;
+        const speaking = (t > 17.6 && t < 19.5) ? talk : 0;
+        drawFace(hero.faceObj, { skin: hero.skin, mood: "calm", talk: speaking, blush: true });
+
+        camera.position.set(2.15, 1.58, 2.75);
+        camera.lookAt(2.45, 1.55, 1.15);
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    window.renderAt(0);
+    window.__THREE_READY__ = true;
+  </script>
+</body>
+</html>

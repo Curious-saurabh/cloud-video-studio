@@ -1,5 +1,9 @@
 node_modules/
 output/
 frames/
+frames_toi/
+frames_threejs/
+frames_blender/
+blender_faces/
 __pycache__/
 *.pyc
