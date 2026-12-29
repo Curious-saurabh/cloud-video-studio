@@ -38,15 +38,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install system packages (FFmpeg & fonts)
+      - name: Install system packages (FFmpeg, espeak-ng & fonts)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
 
       - name: Install Node & Python dependencies
         run: |
           npm install
-          pip install edge-tts playwright pillow yt-dlp requests
+          pip install edge-tts gTTS playwright pillow yt-dlp requests
           playwright install chromium
 
       - name: Render 3D Video + Voiceover + Captions

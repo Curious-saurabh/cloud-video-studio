@@ -1,4 +1,4 @@
-"""Cloud 3D video renderer: edge-tts voiceover + Three.js Playwright capture + ASS captions + FFmpeg."""
+"""Cloud 3D video renderer: pre-supplied or TTS voiceover + Three.js Playwright capture + ASS captions + FFmpeg."""
 
 import asyncio
 import functools
@@ -8,7 +8,6 @@ import os
 import re
 import socketserver
 import subprocess
-import sys
 import threading
 from pathlib import Path
 
@@ -16,7 +15,7 @@ import edge_tts
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS_DIR = ROOT / "scripts"
+ASSETS_DIR = ROOT / "assets"
 OUT_DIR = ROOT / "output"
 FRAMES_DIR = ROOT / "frames"
 
@@ -38,7 +37,7 @@ def fmt_time(sec: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
-async def synth_voice(text: str, voice: str, rate: str, mp3_path: Path, words_path: Path) -> float:
+async def synth_edge_tts(text: str, voice: str, rate: str, mp3_path: Path, words_path: Path) -> float:
     comm = edge_tts.Communicate(text, voice=voice, rate=rate, boundary="WordBoundary")
     words: list[dict] = []
     with mp3_path.open("wb") as f:
@@ -51,6 +50,28 @@ async def synth_voice(text: str, voice: str, rate: str, mp3_path: Path, words_pa
                 words.append({"w": chunk["text"], "s": s, "e": e})
     words_path.write_text(json.dumps(words, indent=2), encoding="utf-8")
     return words[-1]["e"] if words else 10.0
+
+
+def synth_fallback_tts(text: str, mp3_path: Path, words_path: Path) -> float:
+    """Offline/non-blocked fallback using gTTS or espeak-ng + even word distribution."""
+    wav_path = mp3_path.with_suffix(".wav")
+    try:
+        from gtts import gTTS
+        gTTS(text=text, lang="en").save(str(mp3_path))
+    except Exception:
+        subprocess.run(["espeak-ng", "-s", "165", "-w", str(wav_path), text], check=True)
+        subprocess.run(["ffmpeg", "-y", "-i", str(wav_path), str(mp3_path)], check=True)
+
+    probe = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(mp3_path),
+    ], text=True).strip()
+    dur = float(probe)
+    tokens = [t for t in text.split() if t.strip()]
+    step = dur / max(1, len(tokens))
+    words = [{"w": t, "s": round(i * step, 4), "e": round((i + 1) * step, 4)} for i, t in enumerate(tokens)]
+    words_path.write_text(json.dumps(words, indent=2), encoding="utf-8")
+    return dur
 
 
 def build_ass(words_path: Path, ass_path: Path) -> None:
@@ -109,7 +130,7 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     FRAMES_DIR.mkdir(parents=True, exist_ok=True)
 
-    script_text = os.environ.get("SCRIPT_TEXT", "").strip() or DEFAULT_SCRIPT
+    custom_script = os.environ.get("SCRIPT_TEXT", "").strip()
     voice = os.environ.get("VOICE", "en-US-AndrewNeural")
     rate = os.environ.get("RATE", "+20%")
     fps = int(os.environ.get("FPS", "30"))
@@ -121,7 +142,23 @@ def main() -> None:
     out_full = OUT_DIR / "out_full.mp4"
     out_phone = OUT_DIR / "out_phone.mp4"
 
-    dur = asyncio.run(synth_voice(script_text, voice, rate, raw_mp3, words_json))
+    pre_mp3 = ASSETS_DIR / "voice_raw.mp3"
+    pre_words = ASSETS_DIR / "words.json"
+
+    if not custom_script and pre_mp3.exists() and pre_words.exists():
+        print("Using pre-generated edge-tts voiceover from assets/...")
+        raw_mp3.write_bytes(pre_mp3.read_bytes())
+        words_json.write_bytes(pre_words.read_bytes())
+        words = json.loads(words_json.read_text(encoding="utf-8"))
+        dur = words[-1]["e"] if words else 12.0
+    else:
+        script_text = custom_script or DEFAULT_SCRIPT
+        try:
+            dur = asyncio.run(synth_edge_tts(script_text, voice, rate, raw_mp3, words_json))
+        except Exception as exc:
+            print(f"edge-tts failed on cloud runner ({exc}); using fallback TTS...")
+            dur = synth_fallback_tts(script_text, raw_mp3, words_json)
+
     total_dur = max(dur + 0.5, 4.0)
     subprocess.run([
         "ffmpeg", "-y", "-i", str(raw_mp3),
