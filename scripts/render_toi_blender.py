@@ -195,19 +195,19 @@ def main() -> None:
 
     scene = bpy.context.scene
     fps = 25
-    total_frames = 500  # 20s @ 25fps
+    total_frames = 100  # 4s @ 25fps sample for fast CPU EEVEE comparison
     scene.render.fps = fps
-    scene.render.resolution_x = 1280
-    scene.render.resolution_y = 720
+    scene.render.resolution_x = 960
+    scene.render.resolution_y = 540
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "JPEG"
     scene.render.image_settings.quality = 92
     scene.render.engine = "BLENDER_EEVEE"
 
     if hasattr(scene, "eevee"):
-        scene.eevee.taa_render_samples = 16
+        scene.eevee.taa_render_samples = 2
         if hasattr(scene.eevee, "use_ssr"):
-            scene.eevee.use_ssr = True
+            scene.eevee.use_ssr = False
 
     scene.view_settings.view_transform = "Standard"
 
