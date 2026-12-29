@@ -1,0 +1,125 @@
+{
+  "total_dur": 54.95,
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "narrator",
+      "start": 0.1,
+      "end": 3.844,
+      "dur": 3.744,
+      "text": "Everyone at this high school walks around with a glowing power number over their head."
+    },
+    {
+      "id": "L02",
+      "speaker": "narrator",
+      "start": 3.964,
+      "end": 6.244,
+      "dur": 2.28,
+      "text": "Yours? A tiny, pathetic one."
+    },
+    {
+      "id": "L03",
+      "speaker": "narrator",
+      "start": 6.424,
+      "end": 10.552,
+      "dur": 4.128,
+      "text": "Then Leo, level nine hundred, slams your backpack right into the red lockers."
+    },
+    {
+      "id": "L04",
+      "speaker": "leo",
+      "start": 10.652,
+      "end": 14.492,
+      "dur": 3.84,
+      "text": "Hey, Level One! Watch where you're walking!"
+    },
+    {
+      "id": "L05",
+      "speaker": "narrator",
+      "start": 14.632,
+      "end": 17.536,
+      "dur": 2.904,
+      "text": "And you, the guy whose real power broke the school scanner?"
+    },
+    {
+      "id": "L06",
+      "speaker": "hero",
+      "start": 17.636,
+      "end": 19.508,
+      "dur": 1.872,
+      "text": "Sorry, my bad."
+    },
+    {
+      "id": "L07",
+      "speaker": "narrator",
+      "start": 19.728,
+      "end": 22.344,
+      "dur": 2.616,
+      "text": "Look at your hand. You're starting to make a fist."
+    },
+    {
+      "id": "L08",
+      "speaker": "narrator",
+      "start": 22.444,
+      "end": 27.052,
+      "dur": 4.608,
+      "text": "Then look right over Leo's shoulder. Three guys have their phones out, waiting for you to snap."
+    },
+    {
+      "id": "L09",
+      "speaker": "narrator",
+      "start": 27.202,
+      "end": 30.49,
+      "dur": 3.288,
+      "text": "You open your hand, pick up your notebook, and head to the bathroom."
+    },
+    {
+      "id": "L10",
+      "speaker": "narrator",
+      "start": 30.61,
+      "end": 34.018,
+      "dur": 3.408,
+      "text": "Forty-six. His shoe size is still stamped on page one."
+    },
+    {
+      "id": "L11",
+      "speaker": "narrator",
+      "start": 34.238,
+      "end": 38.75,
+      "dur": 4.512,
+      "text": "By now you're probably wondering why a guy who can bend steel lets a level nine hundred push him around."
+    },
+    {
+      "id": "L12",
+      "speaker": "narrator",
+      "start": 38.87,
+      "end": 40.742,
+      "dur": 1.872,
+      "text": "Let's rewind three years."
+    },
+    {
+      "id": "L13",
+      "speaker": "dad",
+      "start": 40.902,
+      "end": 45.966,
+      "dur": 5.064,
+      "text": "The meter stops at nine ninety-nine. If yours ever hits a thousand, it resets back to one."
+    },
+    {
+      "id": "L14",
+      "speaker": "narrator",
+      "start": 46.146,
+      "end": 50.874,
+      "dur": 4.728,
+      "text": "Wait, see that counter in the corner? Every time someone hits subscribe, your limit jumps by one!"
+    },
+    {
+      "id": "L15",
+      "speaker": "narrator",
+      "start": 50.954,
+      "end": 54.002,
+      "dur": 3.048,
+      "text": "Two, three, four! Whoa, stop subscribing!"
+    }
+  ]
+}

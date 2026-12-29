@@ -1,0 +1,30 @@
+[Script Info]
+Title: Cloud 3D Captions
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,74,&H00FFFFFF,&H0000E6FF,&H00000000,&H99000000,-1,0,0,0,100,100,0,0,1,7,3,2,70,70,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.39,Default,,0,0,0,,IN {\c&H0000E6FF&}THIS{\c&H00FFFFFF&} TOWN,
+Dialogue: 0,0:00:01.39,0:00:02.79,Default,,0,0,0,,A {\c&H0000E6FF&}GLOWING{\c&H00FFFFFF&} NUMBER
+Dialogue: 0,0:00:02.79,0:00:04.18,Default,,0,0,0,,{\c&H0000E6FF&}FLOATS{\c&H00FFFFFF&} OVER EVERY
+Dialogue: 0,0:00:04.18,0:00:05.58,Default,,0,0,0,,{\c&H0000E6FF&}PERSON'S{\c&H00FFFFFF&} HEAD SHOWING
+Dialogue: 0,0:00:05.58,0:00:06.97,Default,,0,0,0,,WHAT ONE {\c&H0000E6FF&}FAVOR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.97,0:00:08.36,Default,,0,0,0,,COSTS, {\c&H0000E6FF&}EXCEPT{\c&H00FFFFFF&} MINE
+Dialogue: 0,0:00:08.36,0:00:09.76,Default,,0,0,0,,SAYS ZERO. {\c&H0000E6FF&}NEIGHBOR{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.76,0:00:11.15,Default,,0,0,0,,TOM {\c&H0000E6FF&}CHARGES{\c&H00FFFFFF&} TWELVE
+Dialogue: 0,0:00:11.15,0:00:12.55,Default,,0,0,0,,{\c&H0000E6FF&}DOLLARS{\c&H00FFFFFF&} JUST TO
+Dialogue: 0,0:00:12.55,0:00:13.94,Default,,0,0,0,,CARRY {\c&H0000E6FF&}GROCERIES{\c&H00FFFFFF&} ACROSS
+Dialogue: 0,0:00:13.94,0:00:15.33,Default,,0,0,0,,THE STREET. {\c&H0000E6FF&}MEANWHILE,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.33,0:00:16.73,Default,,0,0,0,,TOWN {\c&H0000E6FF&}BILLIONAIRE{\c&H00FFFFFF&} MISTER
+Dialogue: 0,0:00:16.73,0:00:18.12,Default,,0,0,0,,{\c&H0000E6FF&}VANCE{\c&H00FFFFFF&} GLOWS ONE
+Dialogue: 0,0:00:18.12,0:00:19.52,Default,,0,0,0,,{\c&H0000E6FF&}MILLION,{\c&H00FFFFFF&} SO NOBODY
+Dialogue: 0,0:00:19.52,0:00:20.91,Default,,0,0,0,,{\c&H0000E6FF&}DARES{\c&H00FFFFFF&} ASK HIM
+Dialogue: 0,0:00:20.91,0:00:21.84,Default,,0,0,0,,FOR {\c&H0000E6FF&}ANYTHING.{\c&H00FFFFFF&}
