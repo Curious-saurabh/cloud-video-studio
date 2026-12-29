@@ -1,0 +1,53 @@
+name: Render TOI Style Demo v2 (2.5D Perspective Engine)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-toi-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js and Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies (Node canvas + Python audio/QC + DejaVu font)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          npm install
+          pip install --no-cache-dir numpy scipy soundfile opencv-python-headless
+
+      - name: Convert pre-generated English voiceover to 48kHz WAV
+        run: |
+          ffmpeg -y -i assets/toi_demo/demo_audio.m4a -ar 48000 -ac 1 toi_studio/projects/toi_demo_v2/vo.wav
+
+      - name: Generate contact sheet (all 20 shots) & render 1920x1080 video
+        run: |
+          cd toi_studio
+          node engine/render.js projects/toi_demo_v2 sheet \
+            1.0 3.0 5.0 7.2 9.05 12.2 16.0 18.5 21.3 23.6 \
+            25.9 28.8 32.3 35.3 37.6 39.8 42.0 45.2 48.5 53.5
+          node engine/render.js projects/toi_demo_v2 video
+
+      - name: Mix SFX + Score + Master (-14 LUFS) & Run QC
+        run: |
+          cd toi_studio
+          python3 scripts/merge.py projects/toi_demo_v2/out/toi_demo_v2.mp4 projects/toi_demo_v2 --crf 17
+          python3 scripts/qc.py projects/toi_demo_v2/out/toi_demo_v2.mp4 projects/toi_demo_v2
+
+      - name: Upload rendered video and contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: toi-demo-v2-output
+          path: |
+            toi_studio/projects/toi_demo_v2/out/toi_demo_v2.mp4
+            toi_studio/projects/toi_demo_v2/out/sheet.png
+          if-no-files-found: error

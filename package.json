@@ -4,6 +4,7 @@
   "private": true,
   "description": "Cloud GitHub Actions 3D & FFmpeg Video Studio for low-RAM devices",
   "dependencies": {
-    "three": "0.147.0"
+    "three": "0.147.0",
+    "@napi-rs/canvas": "^1.2.1"
   }
 }
