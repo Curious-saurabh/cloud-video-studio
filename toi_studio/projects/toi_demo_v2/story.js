@@ -37,9 +37,9 @@ const cam = o => new (require(E + 'core').Camera)(o);
 const ol = (c, w = 5) => { c.strokeStyle = INK; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.stroke(); };
 
 // Clean diegetic power level pill over a character head in screen space
-function powerBadge(c, X, label, col = '#38d2ff', bg = '#151c48', pulse = 1) {
+function powerBadge(c, X, label, col = '#38d2ff', bg = '#151c48', pulse = 1, yOff = -990) {
   if (!X || X.d < 0.35 || X.x < -120 || X.x > W + 120) return;
-  const p = C.toScreen(X, [0, -860]);
+  const p = C.toScreen(X, [0, yOff]);
   const sc = clamp(X.s * 0.95, 0.32, 1.55);
   c.save();
   c.translate(p[0], p[1] - 26 * sc);
@@ -160,7 +160,7 @@ function leoIn(c, t) {
     armR: { hand: [156 + w.aR * 0.5, -370 + w.bob + w.aR * 0.7], pose: 'fist' },
     pitch: -0.06, blink: blink(u, [0.9])
   }, { sun: 0.85, shade: 0.2, sunY: 0.3 });
-  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1.0 + 0.06 * Math.sin(t * 7));
+  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1.0 + 0.06 * Math.sin(t * 7), -1140);
   F.motes(c, t, 20);
 }
 
@@ -211,7 +211,7 @@ function slam(c, t) {
     armL: { hand: [lerp(-70 + hw.swing * 34 * (1 - set), -10, rec), lerp(-214, -330, rec)], pose: rec > 0.4 ? 'open' : 'rest', bend: 1 },
     armR: { hand: [lerp(80, 128, rec), lerp(-214, -360, rec)], bend: 1, pose: 'rest' }, blink: blink(t, [8.3, 9.7])
   }, { shade: 0.16, sun: 0.5 });
-  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1);
+  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1, -1140);
   powerBadge(c, Xh, '1', '#6ee7ff', '#172356', 0.9);
 }
 
@@ -227,7 +227,7 @@ function taunt(c, t) {
     armL: { hand: [-136, -420 + amp * 16], bend: 1, pose: 'point', ang: -1.1 },
     armR: { hand: [134, -412], bend: -1, pose: 'fist', ang: 2.2 }
   }, { shade: 0.2, sun: 0.45, sunY: 0.3 });
-  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1 + 0.05 * amp);
+  powerBadge(c, Xk, '900', '#ffaa2b', '#4d1328', 1 + 0.05 * amp, -1140);
   F.motes(c, t, 20);
 }
 
@@ -357,12 +357,12 @@ function eyeShot(c, t) {
   F.eyeShot(c, {
     zoom: z, open: op, brow: ramp(u, 0.1, 0.6), rot: lerp(0.015, -0.01, u / 2.3),
     reflect: q => {
-      q.save(); q.translate(22, 215 + u * 6); q.globalAlpha = 0.92; q.scale(0.35, 0.35);
-      C.figure(q, 'kabir', { exp: 'smirk', yaw: -0.1, bodyYaw: -0.1, armL: { hand: [-300, -760], pose: 'flat', ang: -1.6 } }, 0.35);
+      q.save(); q.translate(16, 224 + u * 4); q.globalAlpha = 0.92; q.scale(0.28, 0.28);
+      C.figure(q, 'kabir', { exp: 'smirk', yaw: -0.1, bodyYaw: -0.1, armL: { hand: [-300, -760], pose: 'flat', ang: -1.6 } }, 0.28);
       q.restore();
       // Glowing REC red dot reflection
-      q.fillStyle = '#ff3858'; q.beginPath(); q.arc(-52, 40, 14, 0, 7); q.fill();
-      q.fillStyle = 'rgba(255,255,255,0.85)'; q.fillRect(-68, 62, 34, 8);
+      q.fillStyle = '#ff3858'; q.beginPath(); q.arc(-56, 36, 13, 0, 7); q.fill();
+      q.fillStyle = 'rgba(255,255,255,0.85)'; q.fillRect(-70, 56, 30, 7);
     }
   });
   F.motes(c, t, 14, '170,235,255', 0.45);
@@ -398,8 +398,8 @@ function notebookShot(c, t) {
   const u = t - T.notebook;
   const dg = c.createLinearGradient(0, 0, W, H); dg.addColorStop(0, '#c28c56'); dg.addColorStop(1, '#8c5a30');
   c.fillStyle = dg; c.fillRect(0, 0, W, H);
-  c.save(); c.translate(W / 2, H / 2); c.rotate(lerp(-0.04, 0.01, ramp(u, 0, 3.5)));
-  const sc = lerp(0.96, 1.08, ease.out(clamp(u / 3.5))); c.scale(sc, sc);
+  c.save(); c.translate(W / 2, H / 2); c.rotate(lerp(-0.04, 0.015, ramp(u, 0, 3.7)));
+  const sc = lerp(0.96, 1.09, ease.out(clamp(u / 3.7))); c.scale(sc, sc);
   // Blue cover + ruled pages
   c.shadowColor = 'rgba(20,0,20,0.45)'; c.shadowBlur = 28; c.shadowOffsetY = 16;
   c.beginPath(); c.roundRect(-560, -370, 1120, 740, 20); c.fillStyle = '#2552b8'; c.fill(); c.shadowColor = 'transparent'; ol(c, 12);
@@ -421,7 +421,7 @@ function notebookShot(c, t) {
   Q.text(c, 'PAGE 1', 340, -280, 34, '#6e6a8f', { w: 800, f: 'DejaVu Sans' });
   c.restore();
   // Hero finger entering bottom-right to touch the 46
-  const pt = ease.io(clamp((u - 0.5) / 1.4));
+  const pt = ease.io(clamp((u - 0.5) / 3.2));
   c.save(); c.translate(lerp(W * 0.96, W * 0.63, pt), lerp(H * 1.15, H * 0.72, pt)); c.rotate(-0.55);
   c.beginPath(); c.roundRect(-42, 0, 84, 420, 38); c.fillStyle = '#ffffff'; c.fill(); ol(c, 12);
   c.restore();
@@ -510,15 +510,15 @@ function flashbackShot(c, t) {
   const u = t - T.flashback, k = ramp(u, 0, 2.3);
   const cm = new (require(E + 'core').Camera)({ x: lerp(-0.3, 0.1, k), y: 1.32, z: lerp(-0.4, -0.05, k), yaw: 0.04, pitch: -0.06, f: 1.32, ...hand(t, 0.6) });
   Q.kitchen(c, cm, t);
-  Q.table(c, cm, -1.1, 1.1, 2.2, 3.0);
-  place(c, cm, 'papa', { x: -0.45, z: 3.15 }, {
-    exp: 'worried', yaw: 0.25, pitch: -0.1, bob: 2 * Math.sin(t * 2), blink: blink(u, [0.7, 1.8]),
+  place(c, cm, 'papa', { x: -0.45, z: 3.15, shadow: false, reflect: false }, {
+    exp: 'worried', yaw: 0.25, pitch: -0.1, bob: 2 * Math.sin(t * 2), blink: blink(u, [0.7, 1.8]), noLegs: true,
     armL: { hand: [-80, -340], pose: 'point', ang: -0.5 }, armR: { hand: [95, -330], pose: 'rest' }
   }, { sun: 0.8, shade: 0.15 });
-  place(c, cm, 'hero', { x: 0.45, z: 3.1, scale: 0.82 }, {
-    exp: 'shock', yaw: -0.32, pitch: -0.05, bob: 2 * Math.sin(t * 2 + 1), blink: blink(u, [1.1]),
+  place(c, cm, 'hero', { x: 0.45, z: 3.1, scale: 0.82, shadow: false, reflect: false }, {
+    exp: 'shock', yaw: -0.32, pitch: -0.05, bob: 2 * Math.sin(t * 2 + 1), blink: blink(u, [1.1]), noLegs: true,
     armL: { hand: [-80, -310], pose: 'rest' }
   }, { sun: 0.8, shade: 0.12 });
+  Q.table(c, cm, -1.1, 1.1, 2.2, 3.0);
   // Small glowing wrist meter on table
   const mp = cm.pt([0.05, 0.78, 2.6]);
   c.save(); c.translate(mp[0], mp[1]); c.fillStyle = '#252850'; c.beginPath(); c.roundRect(-40, -24, 80, 48, 10); c.fill(); ol(c, 5);
