@@ -1,0 +1,422 @@
+{
+  "duration": 272.5,
+  "fps": 30,
+  "lines": [
+    {
+      "id": "L050",
+      "speaker": "narrator",
+      "start": 0.12,
+      "end": 5.502,
+      "dur": 5.382,
+      "text": "The bathroom stall door creaks wide open. You spin around, fists up\u2014ready for an ambush."
+    },
+    {
+      "id": "L051",
+      "speaker": "narrator",
+      "start": 5.682,
+      "end": 10.759,
+      "dur": 5.077,
+      "text": "And standing inside the stall is... a school janitor holding a plunger and two wet floor cones."
+    },
+    {
+      "id": "L052",
+      "speaker": "milo",
+      "start": 10.939,
+      "end": 13.833,
+      "dur": 2.894,
+      "text": "Wait, who's in here?! Oh\u2014sorry, kid, pipe backed up!"
+    },
+    {
+      "id": "L053",
+      "speaker": "kai",
+      "start": 14.053,
+      "end": 16.979,
+      "dur": 2.926,
+      "text": "Yeah... totally cool. I was just leaving anyway."
+    },
+    {
+      "id": "L054",
+      "speaker": "narrator",
+      "start": 17.199,
+      "end": 22.081,
+      "dur": 4.882,
+      "text": "You sprint out of the bathroom laughing at how panicked you looked\u2014until you notice your shadow isn't laughing."
+    },
+    {
+      "id": "L055",
+      "speaker": "narrator",
+      "start": 22.261,
+      "end": 27.401,
+      "dur": 5.14,
+      "text": "On the corridor tiles ahead of you, your dark silhouette suddenly drops to one knee and stares straight down."
+    },
+    {
+      "id": "L056",
+      "speaker": "narrator",
+      "start": 27.581,
+      "end": 32.885,
+      "dur": 5.304,
+      "text": "Right then, Milo tackles your shoulder from behind, waving his phone screen right in front of your goggles."
+    },
+    {
+      "id": "L057",
+      "speaker": "milo",
+      "start": 33.065,
+      "end": 36.939,
+      "dur": 3.874,
+      "text": "Bro! The Rex locker clip just hit forty thousand views in ten minutes!"
+    },
+    {
+      "id": "L058",
+      "speaker": "narrator",
+      "start": 37.159,
+      "end": 43.369,
+      "dur": 6.21,
+      "text": "You blink down at your shadow again\u2014five seconds later, you actually kneel right down to tie your untied crimson shoelace."
+    },
+    {
+      "id": "L059",
+      "speaker": "kai",
+      "start": 43.549,
+      "end": 48.508,
+      "dur": 4.959,
+      "text": "Wait a second. Does my shadow only warn me about danger... or literally EVERYTHING I'm about to do?"
+    },
+    {
+      "id": "L060",
+      "speaker": "narrator",
+      "start": 48.728,
+      "end": 53.901,
+      "dur": 5.173,
+      "text": "Right after lunch, you lock yourself inside an empty classroom to test the exact rules of your shadow."
+    },
+    {
+      "id": "L061",
+      "speaker": "narrator",
+      "start": 54.081,
+      "end": 60.287,
+      "dur": 6.206,
+      "text": "Test number one: precision timing. You set a digital stopwatch on the desk and angle a desk lamp at the chalkboard."
+    },
+    {
+      "id": "L062",
+      "speaker": "narrator",
+      "start": 60.467,
+      "end": 66.088,
+      "dur": 5.621,
+      "text": "You stare at your crisp wall silhouette. Five... four... three... it raises its left arm straight up."
+    },
+    {
+      "id": "L063",
+      "speaker": "narrator",
+      "start": 66.268,
+      "end": 72.481,
+      "dur": 6.213,
+      "text": "Exactly five point zero seconds later, curiosity forces your own arm upward. Zero margin of error."
+    },
+    {
+      "id": "L064",
+      "speaker": "kai",
+      "start": 72.661,
+      "end": 77.959,
+      "dur": 5.298,
+      "text": "Okay, exact five-second offset. Test number two: what happens if I try to BREAK my own future?"
+    },
+    {
+      "id": "L065",
+      "speaker": "narrator",
+      "start": 78.179,
+      "end": 81.022,
+      "dur": 2.843,
+      "text": "You watch your chalkboard shadow wave goodbye with its right hand."
+    },
+    {
+      "id": "L066",
+      "speaker": "narrator",
+      "start": 81.202,
+      "end": 87.257,
+      "dur": 6.055,
+      "text": "Four... three... two... you grab your right wrist with your left hand and pin it tight against your red hoodie pocket!"
+    },
+    {
+      "id": "L067",
+      "speaker": "kai",
+      "start": 87.437,
+      "end": 91.301,
+      "dur": 3.864,
+      "text": "Ha! Take that, physics! I finally broke\u2014WAIT!"
+    },
+    {
+      "id": "L068",
+      "speaker": "narrator",
+      "start": 91.521,
+      "end": 97.665,
+      "dur": 6.144,
+      "text": "Suddenly, a giant mosquito buzzes straight onto your nose! Without thinking, you yank your hand free and swat it!"
+    },
+    {
+      "id": "L069",
+      "speaker": "narrator",
+      "start": 97.845,
+      "end": 103.105,
+      "dur": 5.26,
+      "text": "And in the lamp light behind you, your frantic waving matches your shadow's exact motion five seconds ago."
+    },
+    {
+      "id": "L070",
+      "speaker": "narrator",
+      "start": 103.285,
+      "end": 108.447,
+      "dur": 5.162,
+      "text": "Your jaw drops. You didn't dodge destiny. You only saw the part of the script you hadn't acted yet."
+    },
+    {
+      "id": "L071",
+      "speaker": "narrator",
+      "start": 108.627,
+      "end": 116.304,
+      "dur": 7.677,
+      "text": "Next period: Chemistry lab. Your teacher, Mister Vance, balances three glass beakers of bright green acid on a wobbling metal cart."
+    },
+    {
+      "id": "L072",
+      "speaker": "claire",
+      "start": 116.484,
+      "end": 118.795,
+      "dur": 2.311,
+      "text": "Uh, Mister Vance, that front wheel looks super cracked!"
+    },
+    {
+      "id": "L073",
+      "speaker": "dr",
+      "start": 119.015,
+      "end": 124.838,
+      "dur": 5.823,
+      "text": "Nonsense, Claire. Balanced momentum keeps glass completely steady\u2014whoa!"
+    },
+    {
+      "id": "L074",
+      "speaker": "narrator",
+      "start": 125.058,
+      "end": 130.262,
+      "dur": 5.204,
+      "text": "Five seconds earlier, your shadow across the lab floor already leapt sideways across two desks!"
+    },
+    {
+      "id": "L075",
+      "speaker": "narrator",
+      "start": 130.442,
+      "end": 137.277,
+      "dur": 6.835,
+      "text": "When the cart snaps, you launch cleanly across the aisle, catch two falling beakers mid-air, and balance the third on your elbow!"
+    },
+    {
+      "id": "L076",
+      "speaker": "narrator",
+      "start": 137.457,
+      "end": 143.866,
+      "dur": 6.409,
+      "text": "Thirty students stare in stunned silence. Slowly, Mister Vance pushes his glasses down his nose and studies your sneakers."
+    },
+    {
+      "id": "L077",
+      "speaker": "dr",
+      "start": 144.046,
+      "end": 150.384,
+      "dur": 6.338,
+      "text": "Impossible reaction speed... Tell me, Kai\u2014how long have you been seeing five seconds early?"
+    },
+    {
+      "id": "L078",
+      "speaker": "kai",
+      "start": 150.604,
+      "end": 154.847,
+      "dur": 4.243,
+      "text": "Wait\u2014what? I don't know what you mean, I just play a lot of rhythm games!"
+    },
+    {
+      "id": "L079",
+      "speaker": "narrator",
+      "start": 155.067,
+      "end": 161.647,
+      "dur": 6.58,
+      "text": "He forces a thin, cold smile and steps into the supply closet, jotting a feverish note inside a black leather notebook."
+    },
+    {
+      "id": "L080",
+      "speaker": "narrator",
+      "start": 161.827,
+      "end": 167.755,
+      "dur": 5.928,
+      "text": "By sixth-period gym class, rumors explode through every hallway. Half the school thinks you're secretly a superhero."
+    },
+    {
+      "id": "L081",
+      "speaker": "narrator",
+      "start": 167.935,
+      "end": 173.285,
+      "dur": 5.35,
+      "text": "And Rex\u2014still nursing his wrapped knuckles\u2014swears he'll expose you in front of everyone during dodgeball."
+    },
+    {
+      "id": "L082",
+      "speaker": "rex",
+      "start": 173.465,
+      "end": 178.687,
+      "dur": 5.222,
+      "text": "Four on one, Goggles! Let's see your magic eyes track four fastballs at the same time!"
+    },
+    {
+      "id": "L083",
+      "speaker": "narrator",
+      "start": 178.907,
+      "end": 184.856,
+      "dur": 5.949,
+      "text": "The whistle shrieks. Four varsity players sprint up to the center line and hurl red rubber balls straight at your chest!"
+    },
+    {
+      "id": "L084",
+      "speaker": "narrator",
+      "start": 185.036,
+      "end": 189.513,
+      "dur": 4.477,
+      "text": "Except on the bright gym hardwood beneath your shoes, your shadow is already weaving like a ghost!"
+    },
+    {
+      "id": "L085",
+      "speaker": "narrator",
+      "start": 189.693,
+      "end": 199.122,
+      "dur": 9.429,
+      "text": "Left step\u2014ball one whizzes past! Deep crouch\u2014ball two sails over your goggles! Spin right\u2014ball three misses your pocket! Final throw\u2014caught one-handed!"
+    },
+    {
+      "id": "L086",
+      "speaker": "milo",
+      "start": 199.302,
+      "end": 202.387,
+      "dur": 3.085,
+      "text": "NO WAY! HE JUST CAUGHT REX'S FASTBALL WITH ONE HAND!"
+    },
+    {
+      "id": "L087",
+      "speaker": "narrator",
+      "start": 202.607,
+      "end": 206.979,
+      "dur": 4.372,
+      "text": "You grin under your goggles as the bleachers erupt\u2014until the smile freezes off your face."
+    },
+    {
+      "id": "L088",
+      "speaker": "narrator",
+      "start": 207.159,
+      "end": 211.683,
+      "dur": 4.524,
+      "text": "Nobody else notices because everyone is cheering. Only you are staring down at the gym floor."
+    },
+    {
+      "id": "L089",
+      "speaker": "narrator",
+      "start": 211.863,
+      "end": 218.36,
+      "dur": 6.497,
+      "text": "While your body stands completely still at center court, your shadow whips toward the cafeteria doors and starts SPRINTING at full speed!"
+    },
+    {
+      "id": "L090",
+      "speaker": "kai",
+      "start": 218.54,
+      "end": 220.972,
+      "dur": 2.432,
+      "text": "Wait... why am I about to run for the cafeteria?!"
+    },
+    {
+      "id": "L091",
+      "speaker": "narrator",
+      "start": 221.192,
+      "end": 228.032,
+      "dur": 6.84,
+      "text": "Four seconds later, a sharp electrical crackle pops from the ceiling vents\u2014followed by thick gray smoke pouring out of the kitchen!"
+    },
+    {
+      "id": "L092",
+      "speaker": "narrator",
+      "start": 228.212,
+      "end": 231.798,
+      "dur": 3.586,
+      "text": "Fire alarms blare. Students panic through the hazy corridor."
+    },
+    {
+      "id": "L093",
+      "speaker": "narrator",
+      "start": 231.978,
+      "end": 238.781,
+      "dur": 6.803,
+      "text": "Thanks to your shadow's five-second head start, you slam open the jammed exit door first and pull four trapped freshmen outside."
+    },
+    {
+      "id": "L094",
+      "speaker": "claire",
+      "start": 238.961,
+      "end": 243.521,
+      "dur": 4.56,
+      "text": "Kai! You literally saved everybody! How did you know before the smoke alarm?!"
+    },
+    {
+      "id": "L095",
+      "speaker": "narrator",
+      "start": 243.741,
+      "end": 248.268,
+      "dur": 4.527,
+      "text": "You open your mouth to answer\u2014until you glance down at the sunlit pavement beside the steps."
+    },
+    {
+      "id": "L096",
+      "speaker": "narrator",
+      "start": 248.448,
+      "end": 252.529,
+      "dur": 4.081,
+      "text": "All your friends are standing safely behind the yellow barricade, catching their breath."
+    },
+    {
+      "id": "L097",
+      "speaker": "narrator",
+      "start": 252.709,
+      "end": 255.686,
+      "dur": 2.977,
+      "text": "You aren't moving a single muscle. Not even breathing hard."
+    },
+    {
+      "id": "L098",
+      "speaker": "narrator",
+      "start": 255.866,
+      "end": 262.33,
+      "dur": 6.464,
+      "text": "Yet your shadow slowly slides your aviator goggles down over its eyes... turns toward the dark alleyway behind the science wing..."
+    },
+    {
+      "id": "L099",
+      "speaker": "narrator",
+      "start": 262.51,
+      "end": 265.82,
+      "dur": 3.31,
+      "text": "...and walks straight toward an unmarked black van parked in the shadows."
+    },
+    {
+      "id": "L100",
+      "speaker": "kai",
+      "start": 266.0,
+      "end": 268.543,
+      "dur": 2.543,
+      "text": "Uh... guys? Wait right here for a second."
+    },
+    {
+      "id": "L101",
+      "speaker": "milo",
+      "start": 268.763,
+      "end": 271.459,
+      "dur": 2.696,
+      "text": "Kai? Where are you going? Stay with the class!"
+    }
+  ]
+}

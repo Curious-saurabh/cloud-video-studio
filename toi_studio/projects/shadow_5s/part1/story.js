@@ -415,11 +415,11 @@ function shadowDodgeSetup(c, t) {
     place(c, cm, 'kai', { x: 1.55, z: 4.1, shadow: false }, { exp: 'neutral', yaw: -0.4, pack: 1 }, { sun: 0.8, shade: 0.14 });
   } else {
     const u = t - T.stepCount, st = ramp(u, 1.4, 2.5, 'io');
-    const cm = cam({ x: 0.35, y: 0.95, z: lerp(1.4, 1.75, ramp(u, 0, 3.5)), yaw: 0.68, pitch: 0.04, f: 1.32, ...handDrift(t, 0.6) });
+    const cm = cam({ x: 0.30, y: 0.96, z: lerp(1.3, 1.65, ramp(u, 0, 3.5)), yaw: 0.62, pitch: 0.04, f: 1.32, ...handDrift(t, 0.6) });
     S.corridor(c, cm, { blur: 1.2 });
-    castShadowFloor(c, cm, 'kai', { x: 0.95, z: 4.1 }, { lean: -0.22 }, { alpha: 0.48 });
-    place(c, cm, 'kai', { x: lerp(1.55, 0.95, st), z: 4.1, shadow: false }, { exp: 'smirk', yaw: -0.6, pack: 1, lean: -0.1 * st, blink: blink(u, [1.0]) }, { sun: 0.8, shade: 0.14 });
-    place(c, cm, 'rex', { x: 1.45, z: 4.8 }, { exp: 'angry', yaw: -1.1, bodyYaw: -0.95, armR: { hand: [160, -520], pose: 'fist' } }, { sun: 0.7, shade: 0.2 });
+    castShadowFloor(c, cm, 'kai', { x: 0.72, z: 3.9 }, { lean: -0.22 }, { alpha: 0.48 });
+    place(c, cm, 'kai', { x: lerp(1.35, 0.72, st), z: 3.9, shadow: false }, { exp: 'smirk', yaw: -0.55, pack: 1, lean: -0.1 * st, blink: blink(u, [1.0]) }, { sun: 0.8, shade: 0.14 });
+    place(c, cm, 'rex', { x: 1.80, z: 4.55 }, { exp: 'angry', yaw: -1.1, bodyYaw: -0.95, armR: { hand: [160, -520], pose: 'fist' } }, { sun: 0.7, shade: 0.2 });
     const num = u < 0.7 ? '4' : u < 1.4 ? '3' : '2';
     hudPill(c, W * 0.82, H * 0.18, 'DODGE IN', num, '#59e3ff', '#151946', 0.95);
   }
@@ -526,11 +526,11 @@ function originFlashback(c, t) {
 function cheatMontage(c, t) {
   if (t < T.canteenPerks) {
     const u = t - T.schoolPerks;
-    const cm = cam({ x: lerp(-0.5, 0.2, ramp(u, 0, 4.3)), y: 1.28, z: lerp(-0.2, 0.3, ramp(u, 0, 4.3)), yaw: 0.22, pitch: -0.02, f: 1.28, ...handDrift(t, 0.6) });
+    const cm = cam({ x: lerp(-0.5, 0.2, ramp(u, 0, 4.3)), y: 1.28, z: lerp(-0.8, -0.35, ramp(u, 0, 4.3)), yaw: 0.16, pitch: -0.02, f: 1.32, ...handDrift(t, 0.6) });
     Q.classroom(c, cm, t);
-    Q.seats(c, cm, t);
-    place(c, cm, 'kai', { x: 0.0, z: 2.3, shadow: false, reflect: false }, { exp: 'smile', sit: true, yaw: -0.15, blink: blink(u, [1.2, 3.0]) }, { sun: 0.8, shade: 0.12 });
-    Q.desk(c, cm, 0.0, 1.85);
+    Q.seats(c, cm, t, { r0: 2 });
+    place(c, cm, 'kai', { x: 0.0, z: 1.65, shadow: false, reflect: false }, { exp: 'smile', sit: true, yaw: -0.15, blink: blink(u, [1.2, 3.0]) }, { sun: 0.8, shade: 0.12 });
+    Q.desk(c, cm, 0.0, 1.20);
   } else if (t < T.bathEnter) {
     const u = t - T.canteenPerks;
     const cm = cam({ x: -0.25, y: 1.16, z: lerp(0.6, 1.0, ramp(u, 0, 3.6)), yaw: 0.38, pitch: 0.04, f: 1.32, ...handDrift(t, 0.6) });
@@ -551,6 +551,8 @@ function cheatMontage(c, t) {
 function bathroomCliffhanger(c, t) {
   if (t < T.bathKaiPanic) {
     const u = t - T.bathMirror, isPoint = t >= T.bathShadow, pRaise = ramp(t - T.bathShadow, 0.5, 2.8, 'io');
+    const dr = handDrift(t, 0.5), zoom = 1 + 0.015 * Math.sin(u * 0.4);
+    c.save(); c.translate(W / 2 + dr.sx, H / 2 + dr.sy); c.scale(zoom, zoom); c.translate(-W / 2, -H / 2);
     const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#a6cad6'); g.addColorStop(1, '#789eb0');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,0.42)'; c.lineWidth = 4;
@@ -583,10 +585,15 @@ function bathroomCliffhanger(c, t) {
     c.save(); c.translate(W * 0.28, H * 1.15); c.scale(1.16, 1.16);
     C.figure(c, 'kai', { bodyYaw: Math.PI - 0.22, yaw: Math.PI - 0.22, bob: 2 * Math.sin(t * 1.8) }, 1.16);
     c.restore();
+    c.restore();
   } else if (t < T.stallLatch) {
     const u = t - T.bathKaiPanic;
     const cm = cam({ x: 0.0, y: 1.12, z: lerp(1.5, 1.85, ramp(u, 0, 2.3)), yaw: 0.08, pitch: 0.02, f: 1.48, ...handDrift(t, 0.5) });
-    c.fillStyle = '#5c8299'; c.fillRect(0, 0, W, H);
+    const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#8db4c4'); bg.addColorStop(1, '#5e8499');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(255,255,255,0.34)'; c.lineWidth = 4;
+    for (let x = 0; x < W; x += 130) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+    for (let y = 0; y < H; y += 110) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
     place(c, cm, 'kai', { x: 0.1, z: 2.8, reflect: false, shadow: false }, { exp: 'scared', mouth: mAt(t, ['kai']), yaw: 0.15, blink: blink(u, [0.5]) }, { tint: '#38588f', amt: 0.22, sun: 0.2 });
   } else {
     // 186.25-190.50: Extreme macro insert of metal bathroom stall latch slowly sliding unlocked!

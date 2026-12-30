@@ -1,0 +1,310 @@
+{
+  "duration": 197.5,
+  "fps": 30,
+  "lines": [
+    {
+      "id": "L182",
+      "speaker": "narrator",
+      "start": 0.12,
+      "end": 8.104,
+      "dur": 7.984,
+      "text": "Pitch darkness blankets the school auditorium. Fifty terrified students huddle beside the red curtains while a cold violet sphere hums on center stage."
+    },
+    {
+      "id": "L183",
+      "speaker": "narrator",
+      "start": 8.284,
+      "end": 13.793,
+      "dur": 5.509,
+      "text": "You stride boldly down the center aisle, sneakers echoing off the floorboards, straight toward Mister Vance."
+    },
+    {
+      "id": "L184",
+      "speaker": "dr",
+      "start": 13.973,
+      "end": 20.882,
+      "dur": 6.909,
+      "text": "Brave... and foolish, Kai. In this darkness, you're just an ordinary teenager with zero warning!"
+    },
+    {
+      "id": "L185",
+      "speaker": "narrator",
+      "start": 21.102,
+      "end": 28.851,
+      "dur": 7.749,
+      "text": "Vance twists his master dial to maximum! A blinding purple shockwave sweeps across the stage\u2014snapping off even your emergency exit signs!"
+    },
+    {
+      "id": "L186",
+      "speaker": "narrator",
+      "start": 29.031,
+      "end": 33.426,
+      "dur": 4.395,
+      "text": "He swings a heavy magnetic net launcher right at your chest\u2014thinking you're completely blind!"
+    },
+    {
+      "id": "L187",
+      "speaker": "kai",
+      "start": 33.606,
+      "end": 36.154,
+      "dur": 2.548,
+      "text": "Hey, Milo! Claire! LIGHT IT UP!"
+    },
+    {
+      "id": "L188",
+      "speaker": "narrator",
+      "start": 36.373,
+      "end": 42.548,
+      "dur": 6.175,
+      "text": "Up in the high catwalk booth, Milo and Claire slam ALL FOUR stadium spotlights down at the exact same second!"
+    },
+    {
+      "id": "L189",
+      "speaker": "narrator",
+      "start": 42.728,
+      "end": 50.628,
+      "dur": 7.9,
+      "text": "BAM! Four massive golden and cyan beams cross right over your red hoodie\u2014throwing FOUR towering shadows across every wall of the auditorium!"
+    },
+    {
+      "id": "L190",
+      "speaker": "narrator",
+      "start": 50.808,
+      "end": 54.671,
+      "dur": 3.863,
+      "text": "Vance freezes! His violet scanner screen goes completely haywire!"
+    },
+    {
+      "id": "L191",
+      "speaker": "dr",
+      "start": 54.851,
+      "end": 62.01,
+      "dur": 7.159,
+      "text": "Wait\u2014impossible! Four phase silhouettes at once?! My sensors can't lock which one is real!"
+    },
+    {
+      "id": "L192",
+      "speaker": "narrator",
+      "start": 62.23,
+      "end": 70.374,
+      "dur": 8.144,
+      "text": "Shadow One sprints left! Shadow Two climbs the speaker stack! Shadow Three leaps over the piano! Shadow Four slides straight under the stage!"
+    },
+    {
+      "id": "L193",
+      "speaker": "narrator",
+      "start": 70.555,
+      "end": 74.142,
+      "dur": 3.587,
+      "text": "Every single one shows a real choice you could take in the next five seconds!"
+    },
+    {
+      "id": "L194",
+      "speaker": "kai",
+      "start": 74.322,
+      "end": 76.384,
+      "dur": 2.062,
+      "text": "Good luck guessing which path I actually pick!"
+    },
+    {
+      "id": "L195",
+      "speaker": "narrator",
+      "start": 76.604,
+      "end": 83.78,
+      "dur": 7.176,
+      "text": "Vance fires his net left at Shadow One\u2014misses completely! He spins right toward Shadow Two\u2014empties his battery into a wooden chair!"
+    },
+    {
+      "id": "L196",
+      "speaker": "narrator",
+      "start": 83.96,
+      "end": 89.969,
+      "dur": 6.009,
+      "text": "Meanwhile, following Shadow Four straight underneath his blind spot, you slide cleanly across the polished stage wood..."
+    },
+    {
+      "id": "L197",
+      "speaker": "narrator",
+      "start": 90.149,
+      "end": 93.892,
+      "dur": 3.743,
+      "text": "...kick the humming violet jammer high into the air, and catch it with one gloved hand!"
+    },
+    {
+      "id": "L198",
+      "speaker": "dr",
+      "start": 94.072,
+      "end": 97.091,
+      "dur": 3.019,
+      "text": "No! Careful, the phase core\u2014!"
+    },
+    {
+      "id": "L199",
+      "speaker": "narrator",
+      "start": 97.311,
+      "end": 103.717,
+      "dur": 6.406,
+      "text": "You crush the glass switch under your crimson heel! A warm golden shockwave ripples outward\u2014snapping every school light back ON!"
+    },
+    {
+      "id": "L200",
+      "speaker": "milo",
+      "start": 103.897,
+      "end": 106.398,
+      "dur": 2.501,
+      "text": "YES! KAI DID IT! FOUR SHADOW CLUTCH!"
+    },
+    {
+      "id": "L201",
+      "speaker": "narrator",
+      "start": 106.618,
+      "end": 113.063,
+      "dur": 6.445,
+      "text": "The whole auditorium erupts into deafening cheers while the principal and security guards cuff Mister Vance beside the broken jammer."
+    },
+    {
+      "id": "L201b",
+      "speaker": "rex",
+      "start": 113.243,
+      "end": 118.237,
+      "dur": 4.994,
+      "text": "Okay... wait. Did he seriously just dodge a net launcher using four shadows?!"
+    },
+    {
+      "id": "L201c",
+      "speaker": "milo",
+      "start": 118.457,
+      "end": 120.839,
+      "dur": 2.382,
+      "text": "Bro, you looked like an anime protagonist up there!"
+    },
+    {
+      "id": "L202",
+      "speaker": "claire",
+      "start": 121.059,
+      "end": 124.872,
+      "dur": 3.813,
+      "text": "Okay, honestly\u2014the red hoodie plus goggles look is iconic now."
+    },
+    {
+      "id": "L203",
+      "speaker": "narrator",
+      "start": 125.092,
+      "end": 129.507,
+      "dur": 4.415,
+      "text": "By Monday morning, life in the sunlit school corridor finally feels almost normal again."
+    },
+    {
+      "id": "L204",
+      "speaker": "narrator",
+      "start": 129.687,
+      "end": 130.222,
+      "dur": 0.535,
+      "text": "Almost."
+    },
+    {
+      "id": "L205",
+      "speaker": "narrator",
+      "start": 130.402,
+      "end": 135.734,
+      "dur": 5.332,
+      "text": "You walk calmly down the glossy hall as sunbeams stripe the red lockers. Rex walks straight past you..."
+    },
+    {
+      "id": "L206",
+      "speaker": "rex",
+      "start": 135.914,
+      "end": 139.256,
+      "dur": 3.342,
+      "text": "Uh... morning, Kai. Nice catch Friday."
+    },
+    {
+      "id": "L207",
+      "speaker": "kai",
+      "start": 139.476,
+      "end": 141.389,
+      "dur": 1.913,
+      "text": "Thanks, Rex. Anytime."
+    },
+    {
+      "id": "L208",
+      "speaker": "narrator",
+      "start": 141.609,
+      "end": 148.246,
+      "dur": 6.637,
+      "text": "Rex nervously hides his wrapped knuckles behind his back and hurries toward class while Milo and Claire fall into step beside you."
+    },
+    {
+      "id": "L209",
+      "speaker": "narrator",
+      "start": 148.426,
+      "end": 155.344,
+      "dur": 6.918,
+      "text": "You glance down at your dark shadow stretching peacefully across the linoleum tiles\u2014just one clean shadow again, five seconds ahead."
+    },
+    {
+      "id": "L210",
+      "speaker": "kai",
+      "start": 155.524,
+      "end": 161.012,
+      "dur": 5.488,
+      "text": "Honestly? Seeing five seconds into the future isn't a curse once you realize YOU still make the final choice."
+    },
+    {
+      "id": "L211",
+      "speaker": "narrator",
+      "start": 161.232,
+      "end": 167.246,
+      "dur": 6.014,
+      "text": "You flash a confident grin right into the camera, pushing your gold-rimmed aviator goggles cleanly up onto your forehead."
+    },
+    {
+      "id": "L212",
+      "speaker": "narrator",
+      "start": 167.426,
+      "end": 171.027,
+      "dur": 3.601,
+      "text": "Everything is peaceful. Nothing left to dodge. Total calm."
+    },
+    {
+      "id": "L213",
+      "speaker": "narrator",
+      "start": 171.207,
+      "end": 175.313,
+      "dur": 4.106,
+      "text": "Except right before the video ends... you look down at the tiled floor one last time."
+    },
+    {
+      "id": "L214",
+      "speaker": "narrator",
+      "start": 175.493,
+      "end": 182.571,
+      "dur": 7.078,
+      "text": "You're standing completely frozen, hands relaxed inside your red hoodie pocket\u2014when your dark shadow suddenly leaps up onto the screen border..."
+    },
+    {
+      "id": "L215",
+      "speaker": "narrator",
+      "start": 182.751,
+      "end": 189.446,
+      "dur": 6.695,
+      "text": "...grabs the bright red SUBSCRIBE button right out of the corner, mashes it five times in a row, and sprints full speed down the hallway!"
+    },
+    {
+      "id": "L216",
+      "speaker": "kai",
+      "start": 189.626,
+      "end": 191.94,
+      "dur": 2.314,
+      "text": "Hey! Give that back! Get back here!"
+    },
+    {
+      "id": "L217",
+      "speaker": "narrator",
+      "start": 192.16,
+      "end": 196.838,
+      "dur": 4.678,
+      "text": "Five... four... three... two... one... looks like you're about to hit subscribe too!"
+    }
+  ]
+}

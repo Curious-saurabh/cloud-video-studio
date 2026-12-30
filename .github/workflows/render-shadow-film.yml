@@ -1,0 +1,123 @@
+name: Render Full 18.5m Film (Shadow 5s Parallel Matrix + Merge)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-chapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [part1, part2, part3, part4, part5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          command -v ffmpeg >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund
+
+      - name: Convert vo.m4a to 48kHz WAV
+        run: |
+          P="toi_studio/projects/shadow_5s/${{ matrix.part }}"
+          ffmpeg -y -v error -i "$P/vo.m4a" -ar 48000 -ac 1 "$P/vo.wav"
+
+      - name: Render 20-shot sheet & chapter picture.mp4
+        run: |
+          cd toi_studio
+          P="projects/shadow_5s/${{ matrix.part }}"
+          DUR=$(node -e "console.log(require('./'+process.argv[1]+'/story.js').DUR)" "$P")
+          TS=$(python3 -c "d=float('$DUR'); print(' '.join(f'{d*(i+0.5)/20:.2f}' for i in range(20)))")
+          node engine/render.js "$P" sheet $TS
+          node engine/render.js "$P" video
+
+      - name: Upload chapter picture + vo.wav + sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-bundle-${{ matrix.part }}
+          path: |
+            toi_studio/projects/shadow_5s/${{ matrix.part }}/out/picture.mp4
+            toi_studio/projects/shadow_5s/${{ matrix.part }}/out/sheet.png
+            toi_studio/projects/shadow_5s/${{ matrix.part }}/vo.wav
+          if-no-files-found: error
+
+  merge-film:
+    needs: render-chapters
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install audio/QC dependencies
+        run: |
+          command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install --no-cache-dir numpy scipy soundfile
+
+      - name: Download all 5 rendered chapter bundles
+        run: |
+          mkdir -p toi_studio/projects/shadow_5s/full toi_studio/projects/shadow_5s/sheets
+        # Download each artifact into its part folder
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-bundle-part1
+          path: toi_studio/projects/shadow_5s/part1_dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-bundle-part2
+          path: toi_studio/projects/shadow_5s/part2_dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-bundle-part3
+          path: toi_studio/projects/shadow_5s/part3_dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-bundle-part4
+          path: toi_studio/projects/shadow_5s/part4_dl
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-bundle-part5
+          path: toi_studio/projects/shadow_5s/part5_dl
+
+      - name: Arrange files and run seamless multi-part merge.py (-14 LUFS)
+        run: |
+          cd toi_studio
+          for p in part1 part2 part3 part4 part5; do
+            mkdir -p "projects/shadow_5s/$p/out"
+            mv "projects/shadow_5s/${p}_dl/out/picture.mp4" "projects/shadow_5s/$p/out/picture.mp4" || mv "projects/shadow_5s/${p}_dl/picture.mp4" "projects/shadow_5s/$p/out/picture.mp4"
+            mv "projects/shadow_5s/${p}_dl/out/sheet.png" "projects/shadow_5s/sheets/sheet_${p}.png" || mv "projects/shadow_5s/${p}_dl/sheet.png" "projects/shadow_5s/sheets/sheet_${p}.png"
+            mv "projects/shadow_5s/${p}_dl/vo.wav" "projects/shadow_5s/$p/vo.wav"
+          done
+          python3 scripts/merge.py projects/shadow_5s/full/what_if_shadow_5s_early.mp4 \
+            projects/shadow_5s/part1 \
+            projects/shadow_5s/part2 \
+            projects/shadow_5s/part3 \
+            projects/shadow_5s/part4 \
+            projects/shadow_5s/part5 --crf 19
+
+      - name: Upload 5 contact sheets (small preview artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-5s-sheets
+          path: toi_studio/projects/shadow_5s/sheets/sheet_*.png
+
+      - name: Upload final 18.5-min merged movie
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-5s-full-movie
+          path: toi_studio/projects/shadow_5s/full/what_if_shadow_5s_early.mp4
+          if-no-files-found: error
